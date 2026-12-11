@@ -1,5 +1,5 @@
-# Draws when I code as an oscilloscope trace. My public GitHub activity from
-# the last 90 days is binned by hour of day in Bengaluru time and drawn as a
+# Draws when I code as an oscilloscope trace. The commits I authored in my
+# public repos over the last 90 days is binned by hour of day in Bengaluru time and drawn as a
 # glowing phosphor signal: channel 1 is weekdays, channel 2 is weekends. A beam
 # sweeps the trace and a marker shows the time the picture was drawn.
 # Standard library only. Output: scope-{wide,mobile}-dark.svg
@@ -11,27 +11,35 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 get = lambda path: json.load(urllib.request.urlopen(urllib.request.Request('https://api.github.com' + path,
       headers={'Authorization': 'Bearer ' + os.environ.get('GH_TOKEN', ''), 'Accept': 'application/vnd.github+json'}), timeout=20))
-ev = json.load(open(os.environ['EVENTS_FILE'])) if os.environ.get('EVENTS_FILE') else []
-for page in ((1, 2, 3) if not os.environ.get('EVENTS_FILE') else ()):
+now_utc = datetime.datetime.now(datetime.timezone.utc)
+since = (now_utc - datetime.timedelta(days=90)).strftime('%Y-%m-%dT%H:%M:%SZ')
+if os.environ.get('COMMITS_FILE'):
+    data = json.load(open(os.environ['COMMITS_FILE'])); repos, commits = data['repos'], data['commits']
+else:
     try:
-        chunk = get(f'/users/{LOGIN}/events/public?per_page=100&page={page}')
+        repos = get(f'/users/{LOGIN}/repos?per_page=100&type=owner')
     except Exception as err:
-        print('events page', page, 'not read:', err); break
-    ev += chunk
-    if len(chunk) < 100: break
+        print('repos not read:', err); repos = []
+    commits = {}
+    for r in repos:
+        if r.get('fork') or r['name'].lower() == LOGIN.lower() or (r.get('pushed_at') or '') < since: continue
+        for page in (1, 2, 3, 4, 5):
+            try:
+                chunk = get(f'/repos/{LOGIN}/{r["name"]}/commits?author={LOGIN}&since={since}&per_page=100&page={page}')
+            except Exception as err:
+                print('commits not read for', r['name'], err); break
+            commits.setdefault(r['name'], []).extend(c['commit']['author']['date'] for c in chunk)
+            if len(chunk) < 100: break
 G = json.load(open(os.path.join(HERE, 'glyphs.json')))
 P = dict(bg0='#0E1220', bg1='#07080D', line='#1E2533', ink='#F2F4F8', ink2='#A9B2C3', ink3='#6B7588', acc='#FF6A2B', acc2='#FFB347',
          cyan='#4FD1C5', vio='#7C5CFF', green='#3DDC97')
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 now = datetime.datetime.now(IST)
 wk, we, dow = [0.0] * 24, [0.0] * 24, [0] * 7
-for e in ev:
-    t = datetime.datetime.fromisoformat(e['created_at'].replace('Z', '+00:00')).astimezone(IST)
-    if (now - t).days > 90: continue
-    pl = e.get('payload') or {}
-    w = pl.get('size') or len(pl.get('commits') or []) or 1 if e['type'] == 'PushEvent' else 1
-    (we if t.weekday() >= 5 else wk)[t.hour] += w
-    dow[t.weekday()] += w
+for d in (d for v in commits.values() for d in v):
+    t = datetime.datetime.fromisoformat(d.replace('Z', '+00:00')).astimezone(IST)
+    (we if t.weekday() >= 5 else wk)[t.hour] += 1
+    dow[t.weekday()] += 1
 n_ev = int(sum(wk) + sum(we))
 # smooth around the clock so the trace reads as a signal, not bars
 sm = lambda b: [sum(b[(h + k) % 24] * math.exp(-k * k / 2.2) for k in range(-3, 4)) for h in range(24)]
@@ -102,27 +110,27 @@ for layout in ('wide', 'mobile'):
         texts.append((lab, 'mono', 8, kx - 12, ky + 3, 'ink3', 'end', .06))
     o.append(f'<circle cx="{sx + 10}" cy="{ky}" r="3.5" fill="{P["green"]}" filter="url(#ph)"><animate attributeName="opacity" values="1;.4;1" dur="2s" repeatCount="indefinite"/></circle>')
     texts.append(('LIVE', 'monob', 8.5, sx + 20, ky + 3, 'green', 'start', .1))
-    stats = ((hr(peak), 'peak hour', 'acc2'), (f'{night}%', 'after 10 PM', 'cyan'), (bday, 'busiest day', 'ink'), (f'{n_ev}', 'events, 90 days', 'ink'))
+    stats = ((hr(peak), 'peak hour', 'acc2'), (f'{night}%', 'after 10 PM', 'cyan'), (bday, 'busiest day', 'ink'), (f'{n_ev}', 'commits, 90 days', 'ink'))
     if layout == 'wide':
         texts += [('SIGNAL · WHEN I CODE', 'monob', 11, 56, 48, 'acc', 'start', .14),
                   ('My hours, on', 'disp', 27, 40, 90, 'ink', 'start', -.01),
                   ('an oscilloscope.', 'disp', 27, 40, 122, 'ink', 'start', -.01),
-                  ('The trace is my GitHub activity by hour', 'sans', 12.5, 40, 152, 'ink2', 'start', 0),
-                  ('of day in Bengaluru time, over the last', 'sans', 12.5, 40, 170, 'ink2', 'start', 0),
-                  (f'90 days. Verdict: {mood}.', 'sans', 12.5, 40, 188, 'ink2', 'start', 0)]
+                  ('The trace is my commits by hour of day', 'sans', 12.5, 40, 152, 'ink2', 'start', 0),
+                  ('in Bengaluru time, over the last 90 days', 'sans', 12.5, 40, 170, 'ink2', 'start', 0),
+                  (f'of my public repos. Verdict: {mood}.', 'sans', 12.5, 40, 188, 'ink2', 'start', 0)]
         for k, (num, lab, col) in enumerate(stats):
             x = 40 + (k % 2) * 130; y = 258 + (k // 2) * 66
             texts += [(num, 'disp', 30, x, y, col, 'start', -.02), (lab, 'mono', 10, x, y + 18, 'ink3', 'start', .04)]
-        texts.append(('live from my public GitHub events', 'mono', 9.5, 40, 416, 'ink3', 'start', .02))
+        texts.append(('live from my public repos', 'mono', 9.5, 40, 416, 'ink3', 'start', .02))
     else:
         texts += [('SIGNAL · WHEN I CODE', 'monob', 11, 40, 40, 'acc', 'start', .14),
                   ('My hours, on an oscilloscope.', 'disp', 24, 24, 80, 'ink', 'start', -.01),
-                  ('My GitHub activity by hour of day in Bengaluru', 'sans', 13.5, 24, 110, 'ink2', 'start', 0),
-                  (f'time, last 90 days. Verdict: {mood}.', 'sans', 13.5, 24, 129, 'ink2', 'start', 0)]
+                  ('My commits by hour of day in Bengaluru time,', 'sans', 13.5, 24, 110, 'ink2', 'start', 0),
+                  (f'last 90 days, public repos. Verdict: {mood}.', 'sans', 13.5, 24, 129, 'ink2', 'start', 0)]
         for k, (num, lab, col) in enumerate(stats):
             x = 24 + (k % 2) * 220; y = 180 + (k // 2) * 46
             texts += [(num, 'disp', 22, x, y, col, 'start', -.02), (lab, 'mono', 9.5, x, y + 15, 'ink3', 'start', .04)]
-        texts.append(('live from my public GitHub events', 'mono', 9.5, 24, H - 16, 'ink3', 'start', .02))
+        texts.append(('live from my public repos', 'mono', 9.5, 24, H - 16, 'ink3', 'start', .02))
     used = {}; tsvg = []
     for s_, font, size, x, y, col, anchor, ls in texts:
         gl = G[font]; adv = sum(gl.get(ch, gl[' '])[0] + ls * 100 for ch in s_) - ls * 100
@@ -142,7 +150,7 @@ for layout in ('wide', 'mobile'):
             '<filter id="ph" x="-.2" y="-.5" width="1.4" height="2"><feGaussianBlur stdDeviation="3"/></filter>'
             f'<clipPath id="card"><rect width="{W}" height="{H}" rx="16"/></clipPath>')
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-           f'aria-label="When I code, drawn as an oscilloscope trace of my public GitHub activity by hour of day in Bengaluru time over the last 90 days: peak at {hr(peak)}, {night}% after 10 PM, busiest day {bday}, {n_ev} events.">'
+           f'aria-label="When I code, drawn as an oscilloscope trace of my commits in public repos by hour of day in Bengaluru time over the last 90 days: peak at {hr(peak)}, {night}% after 10 PM, busiest day {bday}, {n_ev} commits.">'
            f'<defs>{defs}</defs><g clip-path="url(#card)">' + ''.join(o) + ''.join(tsvg) +
            f'</g><rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="{P["line"]}"/></svg>')
     open(os.path.join(OUT, f'scope-{layout}-dark.svg'), 'w').write(svg)
