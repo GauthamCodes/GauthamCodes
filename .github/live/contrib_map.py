@@ -38,7 +38,7 @@ for d in days:
     run = run + 1 if d['contributionCount'] > 0 else 0
     longest = max(longest, run)
 today = days[-1]['date']
-stamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).strftime('%d %b %Y, %H:%M IST')
+stamp = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).strftime('%d %b %Y')
 
 G = json.load(open(os.path.join(HERE, 'glyphs.json')))
 PAL = {

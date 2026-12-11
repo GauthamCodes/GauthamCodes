@@ -24,6 +24,16 @@ PAL = {
                  lv=['#161B22', '#0E4429', '#006D32', '#26A641', '#39D353']),
     'light': dict(bg='#F6F5F1', line='#E0DDD5', ink='#111418', ink2='#4A525C', ink3='#646D77', accent='#E2500F', cyan='#0E8C80', body='#2A2F36',
                   lv=['#EBEDF0', '#9BE9A8', '#40C463', '#30A14E', '#216E39'])}
+alld = [d for w in weeks_all for d in w['contributionDays']]
+today_n = alld[-1]['contributionCount'] if alld else 0
+streak = 0
+for d in alld[::-1][(1 if today_n == 0 else 0):]:
+    if d['contributionCount'] == 0: break
+    streak += 1
+run = best_run = 0
+for d in alld:
+    run = run + 1 if d['contributionCount'] else 0; best_run = max(best_run, run)
+year_total = cal.get('totalContributions', sum(d['contributionCount'] for d in alld))
 MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 
 for layout in ('wide', 'mobile'):
@@ -62,8 +72,10 @@ for layout in ('wide', 'mobile'):
     if layout == 'wide':
         texts += [('CONTRIBUTION GRAPH', 'monob', 11, 54, 34, 'accent', 'start', .14),
                   ('My real contribution graph, cleared by a robot.', 'disp', 21, 40, 68, 'ink', 'start', -.01),
-                  (f'Every green square is a real day. It drives a nearest-neighbour tour over all {len(green)} of them,', 'sans', 12.5, 40, 92, 'ink2', 'start', 0),
-                  ('picks each one up, then heads back to its dock while the graph grows back.', 'sans', 12.5, 40, 110, 'ink2', 'start', 0)]
+                  (f'Every green square is a real day. It visits all {len(green)} of them,', 'sans', 12.5, 40, 92, 'ink2', 'start', 0),
+                  ('then the graph grows back. Refreshed every hour.', 'sans', 12.5, 40, 110, 'ink2', 'start', 0)]
+        for i, (num, lab, col) in enumerate(((f'{year_total:,}', 'past year', 'ink'), (f'{streak}', 'day streak', 'accent'), (f'{today_n}', 'today', 'cyan'))):
+            texts += [(num, 'disp', 24, 840 - i*96, 90, col, 'end', -.02), (lab, 'mono', 10, 840 - i*96, 108, 'ink3', 'end', .04)]
     else:
         texts += [('CONTRIBUTION GRAPH', 'monob', 12, 38, 34, 'accent', 'start', .14),
                   ('My real graph, cleared', 'disp', 23, 24, 70, 'ink', 'start', -.01),
@@ -88,8 +100,11 @@ for layout in ('wide', 'mobile'):
         H = by + 52
     else:
         texts += [('collected', 'mono', 12, bar_x, by + 28, 'ink3', 'start', .04),
-                  (f'{total:,} contributions', 'mono', 12, bar_x + bar_w, by + 28, 'ink2', 'end', 0)]
-        H = by + 50
+                  (f'{total:,} in 6 months', 'mono', 12, bar_x + bar_w, by + 28, 'ink2', 'end', 0)]
+        sy = by + 76
+        for i, (num, lab, col) in enumerate(((f'{year_total:,}', 'past year', 'ink'), (f'{streak}', 'day streak', 'accent'), (f'{today_n}', 'today', 'cyan'))):
+            texts += [(num, 'disp', 26, bar_x + i*(bar_w / 3), sy, col, 'start', -.02), (lab, 'mono', 11, bar_x + i*(bar_w / 3), sy + 20, 'ink3', 'start', .04)]
+        H = sy + 44
     # progress samples
     acc = 0; samp = [(0.0, 0.0)]
     for i, (k, dd) in enumerate(eat):
@@ -142,7 +157,7 @@ for layout in ('wide', 'mobile'):
         css = ('<style>@keyframes sw{0%,100%{opacity:.08}50%{opacity:.3}}.sw{animation:sw 1.1s ease-in-out infinite}'
                '@keyframes pu{0%,100%{opacity:1}50%{opacity:.25}}.pu{animation:pu 2s ease-in-out infinite}</style>')
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" role="img" '
-               f'aria-label="My real GitHub contribution graph with {total} contributions. A small robot drives a nearest-neighbour tour over every green day, clears it, and the graph grows back as it returns to its dock.">'
+               f'aria-label="My real GitHub contribution graph: {year_total} contributions in the last year, a {streak}-day streak, {today_n} today. A small robot drives a nearest-neighbour tour over every green day, clears it, and the graph grows back as it returns to its dock.">'
                f'{css}<defs>{defs}</defs>'
                f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1:.0f}" rx="16" fill="{pal["bg"]}" stroke="{pal["line"]}"/>'
                f'<circle cx="{45 if layout == "wide" else 29}" cy="{30 if layout == "wide" else 29.5}" r="4" fill="{pal["accent"]}" class="pu"/>'

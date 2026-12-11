@@ -1,9 +1,10 @@
-name: live map
-# Redraws the contribution map every morning (06:00 IST) and whenever the
-# drawing code changes. Output goes to the `output` branch.
+name: live images
+# Redraws the live images every hour (contribution graph, 3D map, autopilot)
+# and whenever the drawing code changes. Images go to the `output` branch;
+# README.md only changes when a drawing actually changes.
 on:
   schedule:
-    - cron: '30 0 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -23,4 +24,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LOGIN: ${{ github.repository_owner }}
-        run: bash .github/live/publish.sh live
+        run: bash .github/live/publish.sh
