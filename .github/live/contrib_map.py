@@ -125,16 +125,16 @@ for layout in ('wide', 'mobile'):
         last = m
     # header + stats
     texts.append(('LIVE MAP', 'monob', 11, 40+14, 34, 'accent', 'start', .14))
-    texts.append(('updated ' + stamp, 'mono', 10.5, W-40, 34, 'ink3', 'end', .02))
+    texts.append(('updated ' + stamp, 'mono', 10.5 if layout == 'wide' else 12, W-40, 34, 'ink3', 'end', .02))
     texts.append(('My last year on GitHub, as a warehouse floor.' if layout == 'wide' else 'My last 6 months, as a warehouse floor.', 'disp', 21 if layout == 'wide' else 20, 40, 66, 'ink', 'start', -.01))
-    texts.append(('Each tower is a day of commits. Every morning A* plans a fresh route from the oldest day to today.' if layout == 'wide' else 'Towers are days of commits. A* replans to today every morning.',
-                  'sans', 12.5, 40, 88, 'ink2', 'start', 0))
+    texts.append(('Each tower is a day of commits. Every morning A* plans a fresh route from the oldest day to today.' if layout == 'wide' else 'Towers are days of commits. A* replans daily.',
+                  'sans', 12.5 if layout == 'wide' else 15, 40, 90 if layout == 'mobile' else 88, 'ink2', 'start', 0))
     stats = [(f'{total:,}', 'contributions'), (f'{streak} d', 'current streak'), (f'{longest} d', 'longest streak'), (f'{len(order)}', 'nodes A* expanded'), (f'{len(path)}', 'cells on the route')]
-    if layout == 'mobile': stats = [stats[0], stats[1], stats[4]]
+    if layout == 'mobile': stats = [(stats[0][0], 'this year'), stats[1], (stats[4][0], 'route cells')]
     sw = (W - 80) / len(stats)
     for i, (v, lab) in enumerate(stats):
-        texts.append((v, 'disp', 22, 40 + i*sw, 126 if layout == 'wide' else 128, 'accent' if i >= len(stats)-2 else 'ink', 'start', -.02))
-        texts.append((lab, 'mono', 9.5, 40 + i*sw, 142 if layout == 'wide' else 144, 'ink3', 'start', .04))
+        texts.append((v, 'disp', 22 if layout == 'wide' else 26, 40 + i*sw, 126 if layout == 'wide' else 128, 'accent' if i >= len(stats)-2 else 'ink', 'start', -.02))
+        texts.append((lab, 'mono', 9.5 if layout == 'wide' else 12.5, 40 + i*sw, 142 if layout == 'wide' else 147, 'ink3', 'start', .04))
     legend_y = H - 26
     texts.append(('A* wavefront', 'mono', 10, 58, legend_y + 4, 'ink2', 'start', 0))
     texts.append(('planned route', 'mono', 10, 178, legend_y + 4, 'ink2', 'start', 0))
