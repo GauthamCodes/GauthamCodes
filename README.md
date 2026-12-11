@@ -22,17 +22,35 @@
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/robot-mobile-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/robot-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/robot-wide-dark.svg"><img alt="A warehouse robot on a grid of shelves. Visitors drive it by opening an issue; it picks up parcels and delivers them to the dock." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/robot-wide-light.svg" width="100%"></picture>
 
 <b>Your move.</b> Press a key. GitHub opens an issue that's already filled in; press <b>Submit</b>.<br>
-A GitHub Action moves the robot, redraws this picture and replies to you. <b>A*</b> lets it plan the next step itself.
+A GitHub Action drives the robot down the aisle, redraws this picture and replies to you. <b>A*</b> lets it plan the whole route itself.
 
 <br>
 
 <a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cleft&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-left-dark.svg"><img alt="Left" src="assets/keys/key-left-light.svg"></picture></a> <a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cup&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-up-dark.svg"><img alt="Up" src="assets/keys/key-up-light.svg"></picture></a> <a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cdown&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-down-dark.svg"><img alt="Down" src="assets/keys/key-down-light.svg"></picture></a> <a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cright&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-right-dark.svg"><img alt="Right" src="assets/keys/key-right-light.svg"></picture></a>&nbsp;&nbsp;<a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cauto&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-auto-dark.svg"><img alt="A* autopilot" src="assets/keys/key-auto-light.svg"></picture></a>
 
+<!-- drivers:start -->
+<sub>Last moves show up here.</sub>
+<!-- drivers:end -->
+
 </div>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-work-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-work-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-wide-dark.svg"><img alt="02 Selected work" src="assets/h-work-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-graph-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-graph-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-graph-wide-dark.svg"><img alt="02 My contribution graph" src="assets/h-graph-wide-light.svg" width="100%"></picture>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-mobile-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-wide-dark.svg"><img alt="My real GitHub contribution graph. A small robot drives a nearest-neighbour tour over every green day, clears it, and the graph grows back as it returns to its dock." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-wide-light.svg" width="100%"></picture>
+
+<details>
+<summary><sub><b>Same year in 3D:</b> every day is a shelf, and A* plans a route from the first day to today</sub></summary>
+<br>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-dark.svg"><img alt="My GitHub contributions for the last year drawn as a warehouse floor: busier days are taller shelves, and A* searches a route from the oldest day to today while a robot drives it." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-light.svg" width="100%"></picture>
+
+</details>
+
+<br>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-work-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-work-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-wide-dark.svg"><img alt="03 Selected work" src="assets/h-work-wide-light.svg" width="100%"></picture>
 
 <table>
 <tr>
@@ -85,25 +103,27 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 
 <br><br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-map-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-map-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-map-wide-dark.svg"><img alt="03 Live map" src="assets/h-map-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-lately-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-lately-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-lately-wide-dark.svg"><img alt="04 Lately" src="assets/h-lately-wide-light.svg" width="100%"></picture>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-dark.svg"><img alt="My GitHub contributions for the last year drawn as a warehouse floor: busier days are taller shelves, and A* searches a route from the oldest day to today while a robot drives it." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-light.svg" width="100%"></picture>
+<!-- lately:start -->
+<sub>Filled in by GitHub Actions.</sub>
+<!-- lately:end -->
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-stack-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-wide-dark.svg"><img alt="04 The stack" src="assets/h-stack-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-stack-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-wide-dark.svg"><img alt="05 The stack" src="assets/h-stack-wide-light.svg" width="100%"></picture>
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/stack-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-wide-dark.svg"><img alt="My stack from mechanism to perception: Fusion 360 and FEA; ESP32, Arduino, PIC and serial-bus servos; ROS 2 Jazzy, ros2_control, Gazebo Harmonic and Isaac Sim; MoveIt 2, Nav2, SLAM and PPO; OpenCV and TensorFlow Lite. Languages: C++, Python, Embedded C." src="assets/stack-wide-light.svg" width="100%"></picture>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-journey-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-journey-wide-dark.svg"><img alt="05 Where I've worked" src="assets/h-journey-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-journey-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-journey-wide-dark.svg"><img alt="06 Where I've worked" src="assets/h-journey-wide-light.svg" width="100%"></picture>
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/journey-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/journey-wide-dark.svg"><img alt="Evolve Robotics, Jan 2025. Hut Labs, Mar 2025. ISRO URSC, Jul 2025. IEEE ICRM 2025 paper, Jan 2026. ANSCER Robotics, Sep 2026. Agile Robots, Oct 2026 to now." src="assets/journey-wide-light.svg" width="100%"></picture>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-broke-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-broke-wide-dark.svg"><img alt="06 What broke" src="assets/h-broke-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-broke-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-broke-wide-dark.svg"><img alt="07 What broke" src="assets/h-broke-wide-light.svg" width="100%"></picture>
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/broke-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/broke-wide-dark.svg"><img alt="An incident log that types itself: six things that broke on real robots, and the fix for each." src="assets/broke-wide-light.svg" width="100%"></picture>
 
