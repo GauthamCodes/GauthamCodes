@@ -21,7 +21,7 @@
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-graph-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-graph-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-graph-wide-dark.svg"><img alt="02 My contribution graph" src="assets/h-graph-wide-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-graph-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-graph-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-graph-wide-dark.svg"><img alt="02 My year as a lidar scan" src="assets/h-graph-wide-dark.svg" width="100%"></picture>
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/scan-mobile-dark.svg?v=85fec2c9a4"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/scan-mobile-dark.svg?v=85fec2c9a4"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/scan-wide-dark.svg?v=85fec2c9a4"><img alt="My GitHub year drawn as a lidar scan. Each ray is one day, starting a year ago at the top and sweeping clockwise to today; the further the return, the more I contributed that day. A rotating beam lights the returns, an arc marks my current streak and a pulsing ray points at today. Redrawn every 5 minutes from my real GitHub data." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/scan-wide-dark.svg?v=85fec2c9a4" width="100%"></picture>
 
