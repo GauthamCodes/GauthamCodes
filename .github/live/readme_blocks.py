@@ -1,24 +1,12 @@
 # Rewrites the text blocks in README.md that change on their own:
-#   <!-- drivers:start --> ... <!-- drivers:end -->  last moves in the robot game
 #   <!-- lately:start -->  ... <!-- lately:end -->   my latest public activity
 # Standard library only. Keeps a block as it is if its data can't be read.
 import json, os, re, datetime, urllib.request
 
 LOGIN = os.environ.get('LOGIN', 'GauthamCodes')
-STATE = os.environ.get('STATE', 'out/robot-state.json')
 README = os.environ.get('README', 'README.md')
 md = open(README).read()
 put = lambda md, name, body: re.sub(rf'(<!-- {name}:start -->)(.*?)(<!-- {name}:end -->)', lambda m: m.group(1) + '\n' + body + '\n' + m.group(3), md, flags=re.S)
-ARROW = {'up': '↑', 'down': '↓', 'left': '←', 'right': '→', 'auto': 'A*'}
-
-if os.path.exists(STATE):
-    st = json.load(open(STATE))
-    board = sorted(st.get('board', {}).items(), key=lambda kv: -kv[1])[:3]
-    moves = ' &nbsp;·&nbsp; '.join(f'<a href="https://github.com/{w}">@{w}</a> {ARROW.get(m, m)}' for w, m in st.get('drivers', [])[:5]) or 'nobody yet, so the first move is yours'
-    lines = [f'<sub><b>Last moves:</b> {moves}</sub>']
-    if board:
-        lines.append('<br><sub><b>Most deliveries:</b> ' + ' &nbsp;·&nbsp; '.join(f'<a href="https://github.com/{w}">@{w}</a> {n}' for w, n in board) + f' &nbsp;|&nbsp; <b>{st.get("deliveries", 0)}</b> parcels delivered in <b>{st.get("moves", 0)}</b> moves</sub>')
-    md = put(md, 'drivers', '\n'.join(lines))
 
 try:
     req = urllib.request.Request(f'https://api.github.com/users/{LOGIN}/events/public?per_page=100',
