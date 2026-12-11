@@ -1,63 +1,80 @@
 <div align="center">
 
-<a href="https://gauthamcodes.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"><img alt="Gautham Anil, robotics engineer. I build robots that move. An animated robot arm picks up a block and places it on the next table." src="assets/hero-dark.svg" width="100%"></picture></a>
+<a href="https://gauthamcodes.github.io"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-wide-dark.svg"><img alt="Gautham Anil, robotics engineer. I build robots that move. A shaded 3D robot arm plans a path, locks onto a cube, picks it up and places it on the next table while the camera orbits." src="assets/hero-wide-light.svg" width="100%"></picture></a>
 
-<a href="https://gauthamcodes.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-portfolio-light.svg"><img alt="Portfolio" src="assets/btn-portfolio-dark.svg"></picture></a>&nbsp;
-<a href="https://ieeexplore.ieee.org/document/11349105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-paper-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-paper-light.svg"><img alt="IEEE paper" src="assets/btn-paper-dark.svg"></picture></a>&nbsp;
-<a href="https://gauthamcodes.github.io/coco-labs/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-lab-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-lab-light.svg"><img alt="COCO Lab live" src="assets/btn-lab-dark.svg"></picture></a>&nbsp;
-<a href="https://www.linkedin.com/in/gautham-anil-452ab6334"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-light.svg"><img alt="LinkedIn" src="assets/btn-linkedin-dark.svg"></picture></a>
+<a href="https://gauthamcodes.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img alt="Portfolio" src="assets/btn-portfolio-light.svg"></picture></a>&nbsp;
+<a href="https://ieeexplore.ieee.org/document/11349105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-paper-dark.svg"><img alt="IEEE paper" src="assets/btn-paper-light.svg"></picture></a>&nbsp;
+<a href="https://gauthamcodes.github.io/coco-labs/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-lab-dark.svg"><img alt="COCO Lab live" src="assets/btn-lab-light.svg"></picture></a>&nbsp;
+<a href="https://www.linkedin.com/in/gautham-anil-452ab6334"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-light.svg"></picture></a>
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg"><img alt="5 robotics internships, an IEEE ICRM 2025 paper, 13+ robots built, about 50 students taught" src="assets/stats-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stats-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/stats-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stats-wide-dark.svg"><img alt="5 robotics internships, an IEEE ICRM 2025 paper, 13+ robots built, about 50 students taught" src="assets/stats-wide-light.svg" width="100%"></picture>
 
 </div>
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/h-work-light.svg"><img alt="01 Selected work" src="assets/h-work-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-drive-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-drive-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-drive-wide-dark.svg"><img alt="01 Drive my robot" src="assets/h-drive-wide-light.svg" width="100%"></picture>
+
+<div align="center">
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/robot-mobile-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/robot-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/robot-wide-dark.svg"><img alt="A warehouse robot on a grid of shelves. Visitors drive it by opening an issue; it picks up parcels and delivers them to the dock." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/robot-wide-light.svg" width="100%"></picture>
+
+<b>Your move.</b> Press a key. GitHub opens an issue that's already filled in; press <b>Submit</b>.<br>
+A GitHub Action moves the robot, redraws this picture and replies to you. <b>A*</b> lets it plan the next step itself.
+
+<br>
+
+<a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cleft&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-left-dark.svg"><img alt="Left" src="assets/keys/key-left-light.svg"></picture></a> <a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cup&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-up-dark.svg"><img alt="Up" src="assets/keys/key-up-light.svg"></picture></a> <a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cdown&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-down-dark.svg"><img alt="Down" src="assets/keys/key-down-light.svg"></picture></a> <a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cright&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-right-dark.svg"><img alt="Right" src="assets/keys/key-right-light.svg"></picture></a>&nbsp;&nbsp;<a href="https://github.com/GauthamCodes/GauthamCodes/issues/new?title=drive%7Cauto&body=Just%20press%20%2A%2ASubmit%20new%20issue%2A%2A%20below.%0A%0AA%20GitHub%20Action%20moves%20the%20robot%20one%20step%2C%20redraws%20the%20warehouse%20on%20Gautham%27s%20profile%20and%20closes%20this%20issue%20with%20a%20reply%2C%20usually%20within%20a%20minute.%20Refresh%20the%20profile%20to%20see%20your%20move."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/keys/key-auto-dark.svg"><img alt="A* autopilot" src="assets/keys/key-auto-light.svg"></picture></a>
+
+</div>
+
+<br>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-work-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-work-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-wide-dark.svg"><img alt="02 Selected work" src="assets/h-work-wide-light.svg" width="100%"></picture>
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/GauthamCodes/coco-robot-jazzy-2.0"><img src="assets/media/coco2-fetch.gif" alt="COCO 2.0 in motion" width="100%"></a>
+<a href="https://github.com/GauthamCodes/coco-robot-jazzy-2.0"><img src="assets/feeds/coco2-fetch.gif" alt="COCO 2.0, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/coco-robot-jazzy-2.0">COCO 2.0</a></h3>
 Pick a colour on your phone. COCO finds the object, grasps it and brings it home.<br><br>
-<code>ROS 2 Jazzy</code> <code>Nav2</code> <code>MoveIt 2</code> <code>PPO</code>
+<sub><code>ROS 2 Jazzy · Nav2 · MoveIt 2 · PPO</code></sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/GauthamCodes/coco-labs"><img src="assets/media/coco-lab.gif" alt="COCO Lab in motion" width="100%"></a>
+<a href="https://github.com/GauthamCodes/coco-labs"><img src="assets/feeds/coco-lab.gif" alt="COCO Lab, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/coco-labs">COCO Lab</a></h3>
 A robotics course and benchmark that runs in the browser, checked against a real ROS 2 and Nav2 stack. <a href="https://gauthamcodes.github.io/coco-labs/">Try it live</a>.<br><br>
-<code>ROS 2</code> <code>Nav2</code> <code>Web</code>
+<sub><code>ROS 2 · Nav2 · Web</code></sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/GauthamCodes/amr-fleet-nav"><img src="assets/media/amr-fleet.gif" alt="AMR Fleet Navigation in motion" width="100%"></a>
+<a href="https://github.com/GauthamCodes/amr-fleet-nav"><img src="assets/feeds/amr-fleet.gif" alt="AMR Fleet Navigation, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/amr-fleet-nav">AMR Fleet Navigation</a></h3>
 Two robots share one SLAM map, plan around each other and stop safely when anything goes wrong.<br><br>
-<code>ROS 2 Jazzy</code> <code>SLAM</code> <code>Nav2</code>
+<sub><code>ROS 2 Jazzy · SLAM · Nav2</code></sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance"><img src="assets/media/paamb.gif" alt="PAAMB pipeline snake in motion" width="100%"></a>
+<a href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance"><img src="assets/feeds/paamb.gif" alt="PAAMB pipeline snake, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance">PAAMB pipeline snake</a></h3>
 A 7-joint snake robot with three gaits and on-device defect detection for pipeline inspection.<br><br>
-<code>ESP32</code> <code>TFLite</code> <code>CoppeliaSim</code>
+<sub><code>ESP32 · TFLite · CoppeliaSim</code></sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/GauthamCodes/LeRobot-ST3215-Controller"><img src="assets/media/arm.gif" alt="6-DOF teach-and-replay arm in motion" width="100%"></a>
+<a href="https://github.com/GauthamCodes/LeRobot-ST3215-Controller"><img src="assets/feeds/arm.gif" alt="6-DOF teach-and-replay arm, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/LeRobot-ST3215-Controller">6-DOF teach-and-replay arm</a></h3>
 Move the arm by hand, then watch it replay the motion at 50 Hz over ST3215 serial-bus servos.<br><br>
-<code>Python</code> <code>ST3215</code> <code>Serial bus</code>
+<sub><code>Python · ST3215 · Serial bus</code></sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://gauthamcodes.github.io/#isro"><img src="assets/media/isro.gif" alt="Multi-robot planner at ISRO in motion" width="100%"></a>
+<a href="https://gauthamcodes.github.io/#isro"><img src="assets/feeds/isro.gif" alt="Multi-robot planner at ISRO, live feed" width="100%"></a>
 <h3><a href="https://gauthamcodes.github.io/#isro">Multi-robot planner at ISRO</a></h3>
 Built at ISRO URSC: a multi-robot planning simulator where A* reached goals about 5× faster than Dijkstra.<br><br>
-<code>Python</code> <code>Pygame</code> <code>A*</code>
+<sub><code>Python · Pygame · A*</code></sub>
 </td>
 </tr>
 </table>
@@ -68,39 +85,32 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 
 <br><br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/h-stack-light.svg"><img alt="02 The stack, bottom to top" src="assets/h-stack-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-map-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-map-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-map-wide-dark.svg"><img alt="03 Live map" src="assets/h-map-wide-light.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stack-light.svg"><img alt="My stack from mechanism to perception: Fusion 360 and FEA; ESP32, Arduino, PIC and serial-bus servos; ROS 2 Jazzy, ros2_control, Gazebo Harmonic and Isaac Sim; MoveIt 2, Nav2, SLAM and PPO; OpenCV and TensorFlow Lite. Languages: C++, Python, Embedded C." src="assets/stack-dark.svg" width="100%"></picture>
-
-<br>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-journey-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/h-journey-light.svg"><img alt="03 Where I have worked" src="assets/h-journey-dark.svg" width="100%"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/journey-light.svg"><img alt="Evolve Robotics, Jan 2025. Hut Labs, Mar 2025. ISRO URSC, Jul 2025. IEEE ICRM 2025 paper, Jan 2026. ANSCER Robotics, Sep 2026. Agile Robots, Oct 2026 to now." src="assets/journey-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-dark.svg"><img alt="My GitHub contributions for the last year drawn as a warehouse floor: busier days are taller shelves, and A* searches a route from the oldest day to today while a robot drives it." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-light.svg" width="100%"></picture>
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-broke-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/h-broke-light.svg"><img alt="04 What broke, and how I fixed it" src="assets/h-broke-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-stack-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-wide-dark.svg"><img alt="04 The stack" src="assets/h-stack-wide-light.svg" width="100%"></picture>
 
-<details>
-<summary><b>Six things that broke on real robots, and the fix for each</b></summary>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/stack-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-wide-dark.svg"><img alt="My stack from mechanism to perception: Fusion 360 and FEA; ESP32, Arduino, PIC and serial-bus servos; ROS 2 Jazzy, ros2_control, Gazebo Harmonic and Isaac Sim; MoveIt 2, Nav2, SLAM and PPO; OpenCV and TensorFlow Lite. Languages: C++, Python, Embedded C." src="assets/stack-wide-light.svg" width="100%"></picture>
+
 <br>
 
-| What broke | The fix |
-|---|---|
-| **Topics vanished** after moving to ROS 2 Jazzy and Gazebo Harmonic | The bridge between Gazebo and ROS 2 had never been built. Configured it, and the topics came back. |
-| **The TFLite model saw nothing** | Matched its input contract exactly: grayscale, `[1,96,96,1]`, INT8, softmax. |
-| **The serial bus lied** about six daisy-chained servos | Debugged it at protocol level until the intermittent faults were explained. |
-| **PAAMB rolled onto its side** | Corrected orientation only at the root link and let the body follow the serpenoid curve. Took 7 CoppeliaSim iterations. |
-| **The first FEA was wrong** | Re-ran it until every part had a factor of safety above 2.6. |
-| **One Arduino wasn't enough** and the bionic hand browned out | Moved to smaller servos split across two boards. |
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-journey-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-journey-wide-dark.svg"><img alt="05 Where I've worked" src="assets/h-journey-wide-light.svg" width="100%"></picture>
 
-</details>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/journey-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/journey-wide-dark.svg"><img alt="Evolve Robotics, Jan 2025. Hut Labs, Mar 2025. ISRO URSC, Jul 2025. IEEE ICRM 2025 paper, Jan 2026. ANSCER Robotics, Sep 2026. Agile Robots, Oct 2026 to now." src="assets/journey-wide-light.svg" width="100%"></picture>
+
+<br>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-broke-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-broke-wide-dark.svg"><img alt="06 What broke" src="assets/h-broke-wide-light.svg" width="100%"></picture>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/broke-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/broke-wide-dark.svg"><img alt="An incident log that types itself: six things that broke on real robots, and the fix for each." src="assets/broke-wide-light.svg" width="100%"></picture>
 
 <br>
 
 <div align="center">
 
-<a href="https://gauthamcodes.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg"><img alt="A small mobile robot drives across the page with its lidar sweeping" src="assets/footer-dark.svg" width="100%"></picture></a>
+<a href="https://gauthamcodes.github.io"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/footer-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/footer-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/footer-wide-dark.svg"><img alt="A small mobile robot drives across the page with its lidar sweeping" src="assets/footer-wide-light.svg" width="100%"></picture></a>
 
 </div>
