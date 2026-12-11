@@ -1,6 +1,6 @@
 # "Drive my robot": visitors open an issue titled drive|up, drive|down,
 # drive|left, drive|right or drive|auto. GitHub Actions runs this script,
-# moves the robot one step (or lets A* drive it to its target), and redraws
+# drives the robot along an aisle (or lets A* drive it to its target), and redraws
 # the warehouse SVG shown on the profile README. Standard library only.
 import json, os, re, heapq, random, datetime
 
@@ -52,9 +52,14 @@ if m:
         st['note'] = f'@{author} let A* drive: {len(steps)} cells, straight to the ' + ('dock.' if st['carrying'] else 'parcel.')
     else:
         dc, dr = {'up': (0, -1), 'down': (0, 1), 'left': (-1, 0), 'right': (1, 0)}[cmd]
-        nxt = (pos[0] + dc, pos[1] + dr)
-        if nxt in FREE:
-            pos = nxt; trail.append(list(pos)); st['note'] = f'@{author} drove {cmd}.'
+        # drive like a warehouse AMR: keep going (up to 4 cells) until the
+        # aisle ends or the robot reaches its parcel or the dock
+        n = 0
+        while n < 4 and (pos[0] + dc, pos[1] + dr) in FREE:
+            pos = (pos[0] + dc, pos[1] + dr); trail.append(list(pos)); n += 1
+            if pos in target: break
+        if n:
+            st['note'] = f'@{author} drove {cmd} {n} cell' + ('s.' if n > 1 else '.')
         else:
             st['note'] = f'@{author} tried {cmd}, but the lidar saw a shelf. Safety stop.'
     st['robot'] = list(pos); st['moves'] += 1; st['last'] = trail
@@ -65,10 +70,11 @@ if m:
         rnd = random.Random(st['moves'] * 7919 + st['deliveries'])
         st['parcel'] = list(rnd.choice([s for s in SPOTS if s != pos]))
         st['note'] += f' Delivered! That is delivery #{st["deliveries"]}.'
+        st.setdefault('board', {})[author] = st.setdefault('board', {}).get(author, 0) + 1
     st['drivers'] = ([[author, cmd]] + st['drivers'])[:5]
     st['updated'] = datetime.datetime.now(datetime.timezone.utc).strftime('%d %b %Y, %H:%M UTC')
     json.dump(st, open(STATE, 'w'), indent=1)
-    reply = st['note'] + ' Thanks for driving! Your move is on the profile now (it can take a minute or two to show).'
+    reply = st['note'] + ' Thanks for driving! Your move is on the profile now: https://github.com/GauthamCodes'
 open(os.environ.get('REPLY_FILE', 'robot-reply.txt'), 'w').write(reply or 'That title is not a move I know. Use the buttons on the profile README.')
 
 # ---------------- render
@@ -132,15 +138,17 @@ for layout in ('wide', 'mobile'):
         texts.append(('my profile.', 'disp', 26, tx, 114, 'ink', 'start', -.02))
         texts.append(('Pick up the parcel, bring it to', 'sans', 13, tx, 146, 'ink2', 'start', 0))
         texts.append(('the dock. Each button opens an issue;', 'sans', 13, tx, 164, 'ink2', 'start', 0))
-        texts.append(('submit it and the robot moves.', 'sans', 13, tx, 182, 'ink2', 'start', 0))
+        texts.append(('submit it and the robot drives.', 'sans', 13, tx, 182, 'ink2', 'start', 0))
         texts.append((str(st['deliveries']), 'disp', 30, tx, 236, 'accent', 'start', -.02))
         texts.append(('deliveries', 'mono', 10, tx, 254, 'ink3', 'start', .04))
         texts.append((str(st['moves']), 'disp', 30, tx + 120, 236, 'ink', 'start', -.02))
         texts.append(('moves so far', 'mono', 10, tx + 120, 254, 'ink3', 'start', .04))
         texts.append(('carrying the parcel: head to DOCK' if st['carrying'] else 'next: pick up the parcel', 'mono', 10.5, tx, 288, 'good' if st['carrying'] else 'accent2', 'start', .02))
-        dy0 = 318
+        board = sorted(st.get('board', {}).items(), key=lambda kv: -kv[1])
+        if board: texts.append((f'top driver: @{board[0][0][:16]} · {board[0][1]} deliver' + ('ies' if board[0][1] > 1 else 'y'), 'mono', 10.5, tx, 306, 'ink2', 'start', 0))
+        dy0 = 334
         texts.append(('LAST DRIVERS', 'monob', 9.5, tx, dy0, 'ink3', 'start', .14))
-        for i, (who, mv) in enumerate(st['drivers'][:4]):
+        for i, (who, mv) in enumerate(st['drivers'][:3]):
             texts.append((f'@{who[:18]}', 'mono', 10.5, tx, dy0 + 20 + i*17, 'ink2', 'start', 0))
             texts.append(({'up': '↑', 'down': '↓', 'left': '←', 'right': '→'}.get(mv, 'A*'), 'monob', 10.5, tx + 190, dy0 + 20 + i*17, 'accent', 'end', 0))
         if not st['drivers']:
