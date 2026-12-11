@@ -165,7 +165,9 @@ for layout in ('wide', 'mobile'):
         nm = repo
         while len(nm) > (21 if layout == 'wide' else 22) and '-' in nm: nm = nm.rsplit('-', 1)[0]
         texts.append((nm[:22], 'mono', fs, tx + 4, y + rh/2 + fs*.36 - 2, 'ink', 'start', 0, ''))
-        texts.append(((f'{n} pushes' if n > 1 else '1 push') + (f' · {day(d)}' if d else ''), 'mono', fs - 1, mx - 22, y + rh/2 + fs*.36 - 2, 'ink3', 'end', 0, ''))
+        right = (f'{n} pushes' if n > 1 else '1 push') + (f' · {day(d)}' if d else '')
+        if layout == 'wide' and len(nm) + len(right) > 35: right = right.split(' · ')[0]
+        texts.append((right, 'mono', fs - 1, mx - 22, y + rh/2 + fs*.36 - 2, 'ink3', 'end', 0, ''))
     H = (404 if layout == 'wide' else ry0 + N*rh + 20)
     if layout == 'wide': H = max(H, ry0 + N*rh + 24)
     for theme, pal in PAL.items():
