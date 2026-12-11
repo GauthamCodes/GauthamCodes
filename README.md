@@ -1,40 +1,25 @@
-<div align="center">
-
 # Gautham Anil
 
-**Robotics Software Engineer** — I build, break, and fix robots from the ground up.
+Robotics software engineer in Bengaluru. I build robots end to end:
+mechanism, firmware, ROS 2, perception and planning, tested on real hardware.
 
-`ROS 2` · `Embedded C/C++` · `Python` · `Computer Vision` · `Real Hardware`
+**Now:** technical intern at Agile Robots, working with Franka FR3 arms and MoveIt 2.
 
-<br/>
+[Portfolio](https://gauthamcodes.github.io) · [IEEE paper](https://ieeexplore.ieee.org/document/11349105) · [LinkedIn](https://www.linkedin.com/in/gautham-anil-452ab6334)
 
-### 🌐 **[gauthamcodes.github.io](https://gauthamcodes.github.io)** — full portfolio, projects & demos
-
-**[📄 IEEE Paper](https://ieeexplore.ieee.org/document/11349105)** · **[💼 LinkedIn](https://www.linkedin.com/in/gautham-anil-452ab6334)** · **[✉️ gauthamanil888@gmail.com](mailto:gauthamanil888@gmail.com)**
-
-</div>
-
----
-
-### Highlights
-
-- 🛰️ **ISRO — U R Rao Satellite Centre** intern: multi-robot A\* path-planning simulator for mission planning & operations
-- 📄 **IEEE ICRM 2025** publication: ROS 2 + Gazebo test platform for a differential-drive robot — indexed in IEEE Xplore & Scopus
-- 🐍 Built **PAAMB**, a 7-joint bioinspired snake robot for pipeline inspection — CAD → FEA → ESP32 firmware → live YOLOv8 defect-detection dashboard (mAP@50 83%)
-- 🦾 Full-stack robotics: mechanism design, 3D printing, embedded firmware, ROS 2 middleware, perception, and control — on real hardware
-
-### Featured work
+### Selected work
 
 | Project | What it is |
 |---|---|
-| **[PAAMB — Robotic Snake](https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance)** | 7-joint pipeline-inspection snake — serpenoid gaits on ESP32, sensor telemetry, TFLite/YOLOv8 defect detection |
-| **[Coco Robot — ROS 2](https://github.com/GauthamCodes/coco-robot-ros2)** | Diff-drive + 3-DOF arm simulated from scratch in ROS 2 Humble + Gazebo — basis of my IEEE paper |
-| **[LeRobot 6-DOF Arm](https://github.com/GauthamCodes/LeRobot-ST3215-Controller)** | Physical teach-and-replay arm — multithreaded Python @ 50 Hz over serial-bus servos |
-| **[UAV Deconfliction](https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-)** | Exact continuous-time (CPA) airspace conflict detection — dashboard, REST API & CLI |
-| **[Red Ball Tracker](https://github.com/GauthamCodes/red_ball_nav)** | ROS 2 + OpenCV closed-loop visual servoing with Nav2 |
+| [COCO Lab](https://github.com/GauthamCodes/coco-labs) | Browser robotics course and benchmark, checked against a real ROS 2 / Nav2 stack. [Live](https://gauthamcodes.github.io/coco-labs/) |
+| [AMR Fleet Navigation](https://github.com/GauthamCodes/amr-fleet-nav) | Two-robot warehouse fleet in ROS 2 Jazzy: shared SLAM map, conflict-aware planning, fail-closed safety stop |
+| [PAAMB](https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance) | 7-joint snake robot for pipeline inspection: ESP32 gaits, on-device defect detection |
+| [COCO 2.0](https://github.com/GauthamCodes/coco-robot-jazzy-2.0) | Mobile manipulator with Nav2, MoveIt 2 and perception-driven grasping |
+| [COCO robot](https://github.com/GauthamCodes/coco-robot-ros2) | ROS 2 + Gazebo diff-drive robot with a 3-DOF arm, basis of my IEEE ICRM 2025 paper |
+| [6-DOF arm](https://github.com/GauthamCodes/LeRobot-ST3215-Controller) | Teach-and-replay at 50 Hz over ST3215 serial-bus servos |
 
-<div align="center">
+**Earlier:** ISRO U R Rao Satellite Centre intern (multi-robot A* path planning) ·
+[UAV deconfliction](https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-) ·
+[Red ball tracking](https://github.com/GauthamCodes/red_ball_nav)
 
-📍 Thiruvananthapuram, India — **open to relocation, including internationally**
-
-</div>
+`ROS 2` · `MoveIt 2` · `Nav2` · `C++` · `Python` · `ESP32` · `OpenCV`
