@@ -73,7 +73,7 @@ for layout in ('wide', 'mobile'):
         texts += [('CONTRIBUTION GRAPH', 'monob', 11, 54, 34, 'accent', 'start', .14),
                   ('My real contribution graph, cleared by a robot.', 'disp', 21, 40, 68, 'ink', 'start', -.01),
                   (f'Every green square is a real day. It visits all {len(green)} of them,', 'sans', 12.5, 40, 92, 'ink2', 'start', 0),
-                  ('then the graph grows back. Refreshed every hour.', 'sans', 12.5, 40, 110, 'ink2', 'start', 0)]
+                  ('then the graph grows back. Refreshed every 5 minutes.', 'sans', 12.5, 40, 110, 'ink2', 'start', 0)]
         for i, (num, lab, col) in enumerate(((f'{year_total:,}', 'past year', 'ink'), (f'{streak}', 'day streak', 'accent'), (f'{today_n}', 'today', 'cyan'))):
             texts += [(num, 'disp', 24, 840 - i*96, 90, col, 'end', -.02), (lab, 'mono', 10, 840 - i*96, 108, 'ink3', 'end', .04)]
     else:
