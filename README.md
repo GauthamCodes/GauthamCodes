@@ -9,7 +9,7 @@
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stats-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/stats-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stats-wide-dark.svg"><img alt="5 robotics internships, an IEEE ICRM 2025 paper, 13+ robots built, about 50 students taught" src="assets/stats-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-mobile-dark.svg?v=0"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-mobile-light.svg?v=0"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-wide-dark.svg?v=0"><img alt="A neofetch-style card about me that types itself out: robotics software engineer at Agile Robots in Bengaluru, on Franka FR3 arms with ROS 2 Jazzy and MoveIt 2, an IEEE ICRM 2025 paper, 13+ robots and 5 internships, and live GitHub numbers: contributions in the past year, current streak, repos, merged pull requests and top languages." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-wide-light.svg?v=0" width="100%"></picture>
 
 </div>
 
@@ -88,7 +88,7 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 
 <br><br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-lately-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-lately-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-lately-wide-dark.svg"><img alt="04 Lately" src="assets/h-lately-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-lately-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-lately-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-lately-wide-dark.svg"><img alt="04 Shipped lately" src="assets/h-lately-wide-light.svg" width="100%"></picture>
 
 <!-- lately:start -->
 <sub><code>11 Dec</code> &nbsp;opened a pull request in <a href="https://github.com/GauthamCodes/coco-labs"><b>coco-labs</b></a></sub><br>

@@ -1,10 +1,11 @@
 name: live images
-# Redraws the live images every hour (contribution graph, 3D map, autopilot)
+# Redraws the live images every 5 minutes (contribution graph, 3D map,
+# autopilot, fetch card)
 # and whenever the drawing code changes. Images go to the `output` branch;
 # README.md only changes when a drawing actually changes.
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
