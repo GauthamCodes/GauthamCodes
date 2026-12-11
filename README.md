@@ -1,41 +1,41 @@
 <div align="center">
 
-<a href="https://gauthamcodes.github.io"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-wide-dark.svg"><img alt="Gautham Anil, robotics engineer. I build robots that move. A shaded 3D robot arm plans a path, locks onto a cube, picks it up and places it on the next table while the camera orbits." src="assets/hero-wide-light.svg" width="100%"></picture></a>
+<a href="https://gauthamcodes.github.io"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/hero-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-wide-dark.svg"><img alt="Gautham Anil, robotics engineer. I build robots that move. In a night lab a glowing robot arm plans a path, locks onto a cube, picks it up and places it on the next table while a terminal types ROS 2 commands." src="assets/hero-wide-dark.svg" width="100%"></picture></a>
 
-<a href="https://gauthamcodes.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img alt="Portfolio" src="assets/btn-portfolio-light.svg"></picture></a>&nbsp;
-<a href="https://ieeexplore.ieee.org/document/11349105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-paper-dark.svg"><img alt="IEEE paper" src="assets/btn-paper-light.svg"></picture></a>&nbsp;
-<a href="https://gauthamcodes.github.io/coco-labs/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-lab-dark.svg"><img alt="COCO Lab live" src="assets/btn-lab-light.svg"></picture></a>&nbsp;
-<a href="https://www.linkedin.com/in/gautham-anil-452ab6334"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-light.svg"></picture></a>
+<a href="https://gauthamcodes.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img alt="Portfolio" src="assets/btn-portfolio-dark.svg"></picture></a>&nbsp;
+<a href="https://ieeexplore.ieee.org/document/11349105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-paper-dark.svg"><img alt="IEEE paper" src="assets/btn-paper-dark.svg"></picture></a>&nbsp;
+<a href="https://gauthamcodes.github.io/coco-labs/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-lab-dark.svg"><img alt="COCO Lab live" src="assets/btn-lab-dark.svg"></picture></a>&nbsp;
+<a href="https://www.linkedin.com/in/gautham-anil-452ab6334"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-dark.svg"></picture></a>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-mobile-dark.svg?v=754d39ee75"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-mobile-light.svg?v=754d39ee75"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-wide-dark.svg?v=754d39ee75"><img alt="A neofetch-style card about me that types itself out: robotics software engineer at Agile Robots in Bengaluru, on Franka FR3 arms with ROS 2 Jazzy and MoveIt 2, an IEEE ICRM 2025 paper, 13+ robots and 5 internships, and live GitHub numbers: contributions in the past year, current streak, repos, merged pull requests and top languages." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-wide-light.svg?v=754d39ee75" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-mobile-dark.svg?v=754d39ee75"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-mobile-dark.svg?v=754d39ee75"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-wide-dark.svg?v=754d39ee75"><img alt="A neofetch-style card about me that types itself out: robotics software engineer at Agile Robots in Bengaluru, on Franka FR3 arms with ROS 2 Jazzy and MoveIt 2, an IEEE ICRM 2025 paper, 13+ robots and 5 internships, and live GitHub numbers: contributions in the past year, current streak, repos, merged pull requests and top languages." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/fetch-wide-dark.svg?v=754d39ee75" width="100%"></picture>
 
 </div>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-auto-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-auto-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-auto-wide-dark.svg"><img alt="01 Autopilot" src="assets/h-auto-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-auto-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-auto-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-auto-wide-dark.svg"><img alt="01 Autopilot" src="assets/h-auto-wide-dark.svg" width="100%"></picture>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/autopilot-mobile-dark.svg?v=402710a48c"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/autopilot-mobile-light.svg?v=402710a48c"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/autopilot-wide-dark.svg?v=402710a48c"><img alt="A warehouse robot ships my latest pushes: each parcel is a repo I pushed to lately, A* plans every trip to the dock, and the manifest ticks off each delivery." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/autopilot-wide-light.svg?v=402710a48c" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/autopilot-mobile-dark.svg?v=402710a48c"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/autopilot-mobile-dark.svg?v=402710a48c"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/autopilot-wide-dark.svg?v=402710a48c"><img alt="A warehouse robot ships my latest pushes: each parcel is a repo I pushed to lately, A* plans every trip to the dock, and the manifest ticks off each delivery." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/autopilot-wide-dark.svg?v=402710a48c" width="100%"></picture>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-graph-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-graph-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-graph-wide-dark.svg"><img alt="02 My contribution graph" src="assets/h-graph-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-graph-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-graph-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-graph-wide-dark.svg"><img alt="02 My contribution graph" src="assets/h-graph-wide-dark.svg" width="100%"></picture>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-mobile-dark.svg?v=8edfbbdb84"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-mobile-light.svg?v=8edfbbdb84"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-wide-dark.svg?v=8edfbbdb84"><img alt="My real GitHub contribution graph. A small robot drives a nearest-neighbour tour over every green day, clears it, and the graph grows back as it returns to its dock." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-wide-light.svg?v=8edfbbdb84" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-mobile-dark.svg?v=8edfbbdb84"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-mobile-dark.svg?v=8edfbbdb84"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-wide-dark.svg?v=8edfbbdb84"><img alt="My real GitHub contribution graph. A small robot drives a nearest-neighbour tour over every green day, clears it, and the graph grows back as it returns to its dock." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/grid-wide-dark.svg?v=8edfbbdb84" width="100%"></picture>
 
 <details>
 <summary><sub><b>Same year in 3D:</b> every day is a shelf, and A* plans a route from the first day to today</sub></summary>
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-dark.svg?v=1627158f5c"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-light.svg?v=1627158f5c"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-dark.svg?v=1627158f5c"><img alt="My GitHub contributions for the last year drawn as a warehouse floor: busier days are taller shelves, and A* searches a route from the oldest day to today while a robot drives it." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-light.svg?v=1627158f5c" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-dark.svg?v=1627158f5c"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-mobile-dark.svg?v=1627158f5c"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-dark.svg?v=1627158f5c"><img alt="My GitHub contributions for the last year drawn as a warehouse floor: busier days are taller shelves, and A* searches a route from the oldest day to today while a robot drives it." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/live-map-wide-dark.svg?v=1627158f5c" width="100%"></picture>
 
 </details>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-work-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-work-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-wide-dark.svg"><img alt="03 Selected work" src="assets/h-work-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-work-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-work-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-wide-dark.svg"><img alt="03 Selected work" src="assets/h-work-wide-dark.svg" width="100%"></picture>
 
 <table>
 <tr>
@@ -88,7 +88,7 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 
 <br><br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-lately-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-lately-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-lately-wide-dark.svg"><img alt="04 Shipped lately" src="assets/h-lately-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-lately-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-lately-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-lately-wide-dark.svg"><img alt="04 Shipped lately" src="assets/h-lately-wide-dark.svg" width="100%"></picture>
 
 <!-- lately:start -->
 <table>
@@ -103,26 +103,26 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-stack-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-wide-dark.svg"><img alt="05 The stack" src="assets/h-stack-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-stack-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-wide-dark.svg"><img alt="05 The stack" src="assets/h-stack-wide-dark.svg" width="100%"></picture>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/stack-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-wide-dark.svg"><img alt="My stack from mechanism to perception: Fusion 360 and FEA; ESP32, Arduino, PIC and serial-bus servos; ROS 2 Jazzy, ros2_control, Gazebo Harmonic and Isaac Sim; MoveIt 2, Nav2, SLAM and PPO; OpenCV and TensorFlow Lite. Languages: C++, Python, Embedded C." src="assets/stack-wide-light.svg" width="100%"></picture>
-
-<br>
-
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-journey-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-journey-wide-dark.svg"><img alt="06 Where I've worked" src="assets/h-journey-wide-light.svg" width="100%"></picture>
-
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/journey-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/journey-wide-dark.svg"><img alt="Evolve Robotics, Jan 2025. Hut Labs, Mar 2025. ISRO URSC, Jul 2025. IEEE ICRM 2025 paper, Jan 2026. ANSCER Robotics, Sep 2026. Agile Robots, Oct 2026 to now." src="assets/journey-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/stack-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-wide-dark.svg"><img alt="My stack from mechanism to perception: Fusion 360 and FEA; ESP32, Arduino, PIC and serial-bus servos; ROS 2 Jazzy, ros2_control, Gazebo Harmonic and Isaac Sim; MoveIt 2, Nav2, SLAM and PPO; OpenCV and TensorFlow Lite. Languages: C++, Python, Embedded C." src="assets/stack-wide-dark.svg" width="100%"></picture>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-broke-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-broke-wide-dark.svg"><img alt="07 What broke" src="assets/h-broke-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-journey-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-journey-wide-dark.svg"><img alt="06 Where I've worked" src="assets/h-journey-wide-dark.svg" width="100%"></picture>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/broke-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/broke-wide-dark.svg"><img alt="An incident log that types itself: six things that broke on real robots, and the fix for each." src="assets/broke-wide-light.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/journey-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/journey-wide-dark.svg"><img alt="Evolve Robotics, Jan 2025. Hut Labs, Mar 2025. ISRO URSC, Jul 2025. IEEE ICRM 2025 paper, Jan 2026. ANSCER Robotics, Sep 2026. Agile Robots, Oct 2026 to now." src="assets/journey-wide-dark.svg" width="100%"></picture>
+
+<br>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-broke-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-broke-wide-dark.svg"><img alt="07 What broke" src="assets/h-broke-wide-dark.svg" width="100%"></picture>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/broke-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/broke-wide-dark.svg"><img alt="An incident log that types itself: six things that broke on real robots, and the fix for each." src="assets/broke-wide-dark.svg" width="100%"></picture>
 
 <br>
 
 <div align="center">
 
-<a href="https://gauthamcodes.github.io"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/footer-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/footer-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/footer-wide-dark.svg"><img alt="A small mobile robot drives across the page with its lidar sweeping" src="assets/footer-wide-light.svg" width="100%"></picture></a>
+<a href="https://gauthamcodes.github.io"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/footer-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/footer-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/footer-wide-dark.svg"><img alt="A small mobile robot drives across the page with its lidar sweeping" src="assets/footer-wide-dark.svg" width="100%"></picture></a>
 
 </div>
