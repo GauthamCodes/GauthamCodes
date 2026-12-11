@@ -35,7 +35,19 @@
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-work-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-work-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-wide-dark.svg"><img alt="03 Selected work" src="assets/h-work-wide-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-rosgraph-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-rosgraph-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-rosgraph-wide-dark.svg"><img alt="03 My GitHub as a ROS graph" src="assets/h-rosgraph-wide-dark.svg" width="100%"></picture>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/rosgraph-mobile-dark.svg?v=0"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/rosgraph-mobile-dark.svg?v=0"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/rosgraph-wide-dark.svg?v=0"><img alt="My GitHub drawn as a ROS rqt_graph. I am the root node, each repo I worked on in the last 90 days is a node, and each repo publishes on a topic for its language. Packets flow along the edges at the rate I pushed, and the newest repo glows. Redrawn every 5 minutes from my public GitHub activity." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/rosgraph-wide-dark.svg?v=0" width="100%"></picture>
+
+<br>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-signal-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-signal-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-signal-wide-dark.svg"><img alt="04 When I code" src="assets/h-signal-wide-dark.svg" width="100%"></picture>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/scope-mobile-dark.svg?v=0"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/scope-mobile-dark.svg?v=0"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/scope-wide-dark.svg?v=0"><img alt="When I code, drawn as an oscilloscope. The trace is my public GitHub activity by hour of day in Bengaluru time over the last 90 days, weekdays on channel 1 and weekends on channel 2, with the peak hour marked and a line at the time it was drawn. Redrawn every 5 minutes." src="https://raw.githubusercontent.com/GauthamCodes/GauthamCodes/output/scope-wide-dark.svg?v=0" width="100%"></picture>
+
+<br>
+
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-work-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-work-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-work-wide-dark.svg"><img alt="05 Selected work" src="assets/h-work-wide-dark.svg" width="100%"></picture>
 
 <table>
 <tr>
@@ -88,7 +100,7 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 
 <br><br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-lately-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-lately-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-lately-wide-dark.svg"><img alt="04 Shipped lately" src="assets/h-lately-wide-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-lately-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-lately-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-lately-wide-dark.svg"><img alt="06 Shipped lately" src="assets/h-lately-wide-dark.svg" width="100%"></picture>
 
 <!-- lately:start -->
 <table>
@@ -103,19 +115,19 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-stack-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-wide-dark.svg"><img alt="05 The stack" src="assets/h-stack-wide-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-stack-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-stack-wide-dark.svg"><img alt="07 The stack" src="assets/h-stack-wide-dark.svg" width="100%"></picture>
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/stack-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/stack-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-wide-dark.svg"><img alt="My stack from mechanism to perception: Fusion 360 and FEA; ESP32, Arduino, PIC and serial-bus servos; ROS 2 Jazzy, ros2_control, Gazebo Harmonic and Isaac Sim; MoveIt 2, Nav2, SLAM and PPO; OpenCV and TensorFlow Lite. Languages: C++, Python, Embedded C." src="assets/stack-wide-dark.svg" width="100%"></picture>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-journey-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-journey-wide-dark.svg"><img alt="06 Where I've worked" src="assets/h-journey-wide-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-journey-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-journey-wide-dark.svg"><img alt="08 Where I've worked" src="assets/h-journey-wide-dark.svg" width="100%"></picture>
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/journey-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/journey-wide-dark.svg"><img alt="Evolve Robotics, Jan 2025. Hut Labs, Mar 2025. ISRO URSC, Jul 2025. IEEE ICRM 2025 paper, Jan 2026. ANSCER Robotics, Sep 2026. Agile Robots, Oct 2026 to now." src="assets/journey-wide-dark.svg" width="100%"></picture>
 
 <br>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-broke-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-broke-wide-dark.svg"><img alt="07 What broke" src="assets/h-broke-wide-dark.svg" width="100%"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/h-broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/h-broke-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/h-broke-wide-dark.svg"><img alt="09 What broke" src="assets/h-broke-wide-dark.svg" width="100%"></picture>
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/broke-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/broke-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/broke-wide-dark.svg"><img alt="An incident log that types itself: six things that broke on real robots, and the fix for each." src="assets/broke-wide-dark.svg" width="100%"></picture>
 
