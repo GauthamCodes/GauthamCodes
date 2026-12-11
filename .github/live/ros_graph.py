@@ -1,7 +1,8 @@
 # Draws my GitHub as an rqt_graph. I am the root node, every repo I worked on
 # lately is a node I publish to, and each repo publishes on a topic named after
-# its main language. Packets run along the edges at the rate I pushed in the
-# last 90 days, so busy repos stream and quiet ones trickle.
+# its main language. Packets run along the edges at the rate I committed in the
+# last 90 days, so busy repos stream and quiet ones trickle. Each message is a
+# commit I authored in one of my public repos.
 # Standard library only. Output: rosgraph-{wide,mobile}-dark.svg
 import json, os, math, datetime, urllib.request
 
@@ -11,33 +12,34 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 get = lambda path: json.load(urllib.request.urlopen(urllib.request.Request('https://api.github.com' + path,
       headers={'Authorization': 'Bearer ' + os.environ.get('GH_TOKEN', ''), 'Accept': 'application/vnd.github+json'}), timeout=20))
-ev = json.load(open(os.environ['EVENTS_FILE'])) if os.environ.get('EVENTS_FILE') else []
-for page in ((1, 2, 3) if not os.environ.get('EVENTS_FILE') else ()):
+now_utc = datetime.datetime.now(datetime.timezone.utc)
+since = (now_utc - datetime.timedelta(days=90)).strftime('%Y-%m-%dT%H:%M:%SZ')
+if os.environ.get('COMMITS_FILE'):
+    data = json.load(open(os.environ['COMMITS_FILE'])); repos, commits = data['repos'], data['commits']
+else:
     try:
-        chunk = get(f'/users/{LOGIN}/events/public?per_page=100&page={page}')
+        repos = get(f'/users/{LOGIN}/repos?per_page=100&type=owner')
     except Exception as err:
-        print('events page', page, 'not read:', err); break
-    ev += chunk
-    if len(chunk) < 100: break
-try:
-    repos = json.load(open(os.environ['REPOS_FILE'])) if os.environ.get('REPOS_FILE') else get(f'/users/{LOGIN}/repos?per_page=100&type=owner')
-except Exception as err:
-    print('repos not read:', err); repos = []
+        print('repos not read:', err); repos = []
+    commits = {}
+    for r in repos:
+        if r.get('fork') or r['name'].lower() == LOGIN.lower() or (r.get('pushed_at') or '') < since: continue
+        for page in (1, 2, 3, 4, 5):
+            try:
+                chunk = get(f'/repos/{LOGIN}/{r["name"]}/commits?author={LOGIN}&since={since}&per_page=100&page={page}')
+            except Exception as err:
+                print('commits not read for', r['name'], err); break
+            commits.setdefault(r['name'], []).extend(c['commit']['author']['date'] for c in chunk)
+            if len(chunk) < 100: break
 G = json.load(open(os.path.join(HERE, 'glyphs.json')))
 P = dict(bg0='#0E1220', bg1='#07080D', line='#1E2533', ink='#F2F4F8', ink2='#A9B2C3', ink3='#6B7588', acc='#FF6A2B', acc2='#FFB347',
          cyan='#4FD1C5', vio='#7C5CFF', green='#3DDC97')
 now = datetime.datetime.now(datetime.timezone.utc)
 lang = {r['name']: r.get('language') for r in repos if not r.get('fork')}
-# messages per repo over the last 90 days: each push counts its commits, other events count once
-msgs, last = {}, {}
-for e in ev:
-    name = e['repo']['name'].split('/')[-1]
-    t = datetime.datetime.fromisoformat(e['created_at'].replace('Z', '+00:00'))
-    if name.lower() == LOGIN.lower() or name not in lang or (now - t).days > 90: continue
-    pl = e.get('payload') or {}
-    msgs[name] = msgs.get(name, 0) + (pl.get('size') or len(pl.get('commits') or []) or 1 if e['type'] == 'PushEvent' else 1)
-    last[name] = max(last.get(name, t), t)
-if not msgs:  # no public events: fall back to the most recently pushed repos
+# messages per repo: my commits in the last 90 days, newest commit as the last message
+msgs = {n: len(v) for n, v in commits.items() if v and n in lang}
+last = {n: max(datetime.datetime.fromisoformat(d.replace('Z', '+00:00')) for d in commits[n]) for n in msgs}
+if not msgs:  # nothing public in 90 days: fall back to the most recently pushed repos
     for r in sorted((r for r in repos if not r.get('fork') and r['name'].lower() != LOGIN.lower()), key=lambda r: r.get('pushed_at') or '', reverse=True)[:5]:
         msgs[r['name']] = 1; last[r['name']] = datetime.datetime.fromisoformat((r.get('pushed_at') or now.isoformat()).replace('Z', '+00:00'))
 nodes = sorted(msgs, key=lambda n: -msgs[n])[:6]
@@ -48,7 +50,7 @@ topics = sorted(set(topic_of.values()), key=lambda t: -sum(msgs[n] for n in node
 tmsgs = {t: sum(msgs[n] for n in nodes if topic_of[n] == t) for t in topics}
 total = sum(msgs[n] for n in nodes)
 newest = max(nodes, key=lambda n: last[n]) if nodes else ''
-ago = (lambda s: f'{s // 60} min ago' if s < 3600 else f'{s // 3600} h ago' if s < 86400 else f'{s // 86400} d ago')(int((now - last[newest]).total_seconds())) if nodes else 'n/a'
+ago = (lambda s: 'just now' if s < 120 else f'{s // 60} min ago' if s < 3600 else f'{s // 3600} h ago' if s < 86400 else f'{s // 86400} d ago')(int((now - last[newest]).total_seconds())) if nodes else 'n/a'
 TCOL = [P['acc2'], P['green'], P['vio'], P['cyan'], P['acc']]
 fmt = lambda v: f'{v:.1f}'
 
@@ -104,25 +106,25 @@ for layout in ('wide', 'mobile'):
     # column captions
     for x, cap in ((xm, 'me'), (xr, 'nodes · repos'), (xt, 'topics · languages')):
         texts.append((cap, 'mono', 9, x, y0 - 16, 'ink3', 'middle', .08))
-    stats = ((f'{len(nodes)}', 'active nodes', 'ink'), (f'{len(topics)}', 'topics', 'acc2'), (f'{total}', 'msgs in 90 days', 'cyan'), (ago, 'last message', 'ink'))
+    stats = ((f'{len(nodes)}', 'active nodes', 'ink'), (f'{len(topics)}', 'topics', 'acc2'), (f'{total}', 'commits, 90 days', 'cyan'), (ago, 'last message', 'ink'))
     if layout == 'wide':
         texts += [('ROS GRAPH · MY REPOS', 'monob', 11, 56, 48, 'acc', 'start', .14),
                   ('rqt_graph of', 'disp', 27, 40, 90, 'ink', 'start', -.01),
                   ('my GitHub.', 'disp', 27, 40, 122, 'ink', 'start', -.01),
                   ('Each repo I worked on lately is a node', 'sans', 12.5, 40, 152, 'ink2', 'start', 0),
                   ('that publishes on its language topic.', 'sans', 12.5, 40, 170, 'ink2', 'start', 0),
-                  ('Packets flow at the rate I pushed', 'sans', 12.5, 40, 188, 'ink2', 'start', 0),
+                  ('Packets flow at the rate I committed', 'sans', 12.5, 40, 188, 'ink2', 'start', 0),
                   ('over the last 90 days.', 'sans', 12.5, 40, 206, 'ink2', 'start', 0)]
         for k, (num, lab, col) in enumerate(stats):
             x = 40 + (k % 2) * 130; y = 268 + (k // 2) * 66
             texts += [(num, 'disp', 30 if len(num) < 6 else 22, x, y, col, 'start', -.02), (lab, 'mono', 10, x, y + 18, 'ink3', 'start', .04)]
-        texts.append(('live from my public GitHub events', 'mono', 9.5, 40, 416, 'ink3', 'start', .02))
+        texts.append(('live from my public repos', 'mono', 9.5, 40, 416, 'ink3', 'start', .02))
     else:
         texts += [('ROS GRAPH · MY REPOS', 'monob', 11, 40, 40, 'acc', 'start', .14),
                   ('rqt_graph of my GitHub.', 'disp', 26, 24, 80, 'ink', 'start', -.01),
                   ('Each repo I worked on lately is a node that', 'sans', 13.5, 24, 110, 'ink2', 'start', 0),
                   ('publishes on its language topic. Packets flow', 'sans', 13.5, 24, 129, 'ink2', 'start', 0),
-                  ('at the rate I pushed over the last 90 days.', 'sans', 13.5, 24, 148, 'ink2', 'start', 0)]
+                  ('at the rate I committed over the last 90 days.', 'sans', 13.5, 24, 148, 'ink2', 'start', 0)]
         for k, (num, lab, col) in enumerate(stats):
             x = 24 + (k % 2) * 220; y = 196 + (k // 2) * 50
             texts += [(num, 'disp', 24, x, y, col, 'start', -.02), (lab, 'mono', 9.5, x, y + 16, 'ink3', 'start', .04)]
@@ -145,7 +147,7 @@ for layout in ('wide', 'mobile'):
             f'<clipPath id="card"><rect width="{W}" height="{H}" rx="16"/></clipPath>')
     desc = ', '.join(f'{nd} ({msgs[nd]} on {topic_of[nd]})' for nd in nodes)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
-           f'aria-label="My GitHub drawn as a ROS rqt_graph: {len(nodes)} repos I worked on in the last 90 days, publishing {total} messages on {len(topics)} language topics. {desc}. Last message {ago}.">'
+           f'aria-label="My GitHub drawn as a ROS rqt_graph: {len(nodes)} repos I worked on in the last 90 days, publishing {total} commits on {len(topics)} language topics. {desc}. Last message {ago}.">'
            f'<defs>{defs}</defs><g clip-path="url(#card)">' + ''.join(o) + ''.join(tsvg) +
            f'</g><rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="{P["line"]}"/></svg>')
     open(os.path.join(OUT, f'rosgraph-{layout}-dark.svg'), 'w').write(svg)
