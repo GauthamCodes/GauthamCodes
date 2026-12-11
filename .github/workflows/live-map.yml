@@ -1,0 +1,26 @@
+name: live map
+# Redraws the contribution map every morning (06:00 IST) and whenever the
+# drawing code changes. Output goes to the `output` branch.
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/live/**', '.github/workflows/live-map.yml']
+permissions:
+  contents: write
+concurrency:
+  group: output-branch
+  cancel-in-progress: false
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: bash .github/live/publish.sh live
