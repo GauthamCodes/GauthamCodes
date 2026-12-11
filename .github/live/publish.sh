@@ -14,7 +14,7 @@ for attempt in 1 2 3 4 5 6; do
   fi
   rm -f out/robot-*.svg out/robot-state.json
   OUT_DIR=out python3 .github/live/contrib_map.py
-  OUT_DIR=out python3 .github/live/grid_robot.py
+  OUT_DIR=out python3 .github/live/lidar_scan.py
   OUT_DIR=out python3 .github/live/autopilot.py
   OUT_DIR=out python3 .github/live/fetch_card.py
   cd out
@@ -32,7 +32,7 @@ done
 # Lately block that lives in the README itself.
 for attempt in 1 2 3 4 5; do
   git fetch -q origin main && git checkout -q -B main origin/main
-  for b in live-map grid autopilot fetch; do
+  for b in live-map scan autopilot fetch; do
     h="$(cat out/${b}-*.svg | sha1sum | cut -c1-10)"
     sed -i -E "s#(/output/${b}-[a-z]+-[a-z]+\.svg)(\?v=[0-9a-z]+)?#\1?v=${h}#g" README.md
   done

@@ -1,8 +1,10 @@
 name: live images
-# Redraws the live images every 5 minutes (contribution graph, 3D map,
-# autopilot, fetch card)
-# and whenever the drawing code changes. Images go to the `output` branch;
-# README.md only changes when a drawing actually changes.
+# Redraws the live images every 5 minutes (lidar contribution scan, 3D map,
+# autopilot, fetch card) and whenever the drawing code changes.
+# GitHub often skips or delays the cron, so each run queues the next one
+# about 5 minutes later; the cron stays as a backup if the chain breaks.
+# Images go to the `output` branch; README.md only changes when a drawing
+# actually changes.
 on:
   schedule:
     - cron: '*/5 * * * *'
@@ -12,13 +14,14 @@ on:
     paths: ['.github/live/**', '.github/workflows/live-map.yml']
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: output-branch
   cancel-in-progress: false
 jobs:
   draw:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Draw and publish
@@ -26,3 +29,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           LOGIN: ${{ github.repository_owner }}
         run: bash .github/live/publish.sh
+      - name: Queue the next redraw
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 240
+          gh workflow run live-map.yml --ref main --repo "$GITHUB_REPOSITORY"
