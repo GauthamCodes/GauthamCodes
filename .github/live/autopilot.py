@@ -9,6 +9,9 @@ import json, os, math, random, datetime, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OUT_DIR', 'out')
 LOGIN = os.environ.get('LOGIN', 'GauthamCodes')
+# Staging copies and automation repos stay off the graph: their commits are
+# mostly scripted and would crowd out the robotics work.
+HIDE = {n.strip().lower() for n in os.environ.get('HIDE_REPOS', 'coco-labs-staging,ai-ap-employee').split(',') if n.strip()}
 os.makedirs(OUT, exist_ok=True)
 get = lambda path: json.load(urllib.request.urlopen(urllib.request.Request('https://api.github.com' + path,
       headers={'Authorization': 'Bearer ' + os.environ.get('GH_TOKEN', ''), 'Accept': 'application/vnd.github+json'}), timeout=20))
@@ -30,7 +33,7 @@ else:
         print('profile not read:', err); born = ''
     commits = {}
     for r in repos:
-        if r.get('fork') or r['name'].lower() == LOGIN.lower() or (r.get('pushed_at') or '') < since: continue
+        if r.get('fork') or r['name'].lower() in HIDE or r['name'].lower() == LOGIN.lower() or (r.get('pushed_at') or '') < since: continue
         for page in (1, 2, 3, 4, 5):
             try:
                 chunk = get(f'/repos/{LOGIN}/{r["name"]}/commits?author={LOGIN}&since={since}&per_page=100&page={page}')
@@ -40,7 +43,7 @@ else:
             if len(chunk) < 100: break
 born = born or min((r.get('created_at') or '' for r in repos if r.get('created_at')), default='')
 mday = (now - iso(born)).days if born else 0
-names = {r['name'] for r in repos if not r.get('fork') and r['name'].lower() != LOGIN.lower()}
+names = {r['name'] for r in repos if not r.get('fork') and r['name'].lower() not in HIDE and r['name'].lower() != LOGIN.lower()}
 last = {n: max(iso(d) for d in v) for n, v in commits.items() if v and n in names}
 count = {n: len(commits[n]) for n in last}
 if not last:  # nothing public in 90 days: fall back to the most recently pushed repos
