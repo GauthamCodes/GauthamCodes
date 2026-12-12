@@ -5,7 +5,7 @@
 <a href="https://gauthamcodes.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img alt="Portfolio" src="assets/btn-portfolio-dark.svg"></picture></a>&nbsp;
 <a href="https://ieeexplore.ieee.org/document/11349105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-paper-dark.svg"><img alt="IEEE paper" src="assets/btn-paper-dark.svg"></picture></a>&nbsp;
 <a href="https://gauthamcodes.github.io/coco-labs/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-lab-dark.svg"><img alt="COCO Lab live" src="assets/btn-lab-dark.svg"></picture></a>&nbsp;
-<a href="https://www.linkedin.com/in/gautham-anil-452ab6334"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-dark.svg"></picture></a>
+<a href="https://www.linkedin.com/in/gautham-anil21/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-dark.svg"></picture></a>
 
 <br>
 
@@ -117,7 +117,7 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/cta-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/cta-mobile-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/cta-wide-dark.svg"><img alt="Building something that moves? I'm happy to talk ROS 2, MoveIt 2, Nav2 and embedded control, trade notes on open-source robotics, or team up on a project." src="assets/cta-wide-dark.svg" width="100%"></picture>
 
 <a href="https://gauthamcodes.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img alt="Portfolio" src="assets/btn-portfolio-dark.svg"></picture></a>&nbsp;
-<a href="https://www.linkedin.com/in/gautham-anil-452ab6334"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-dark.svg"></picture></a>
+<a href="https://www.linkedin.com/in/gautham-anil21/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-dark.svg"></picture></a>
 
 </div>
 

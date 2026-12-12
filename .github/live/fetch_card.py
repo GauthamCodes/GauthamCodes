@@ -80,7 +80,7 @@ for layout in ('wide', 'mobile'):
              ('kv', 'Contributions', f'{d["total"]:,} past year'), ('kv', 'Streak', f'{streak} day{"s" if streak != 1 else ""}  ·  {today_n} today'),
              ('kv', 'Repos', f'{len(repos)} public  ·  {stars} stars'), ('kv', 'PRs merged', f'{d["merged"]:,}  ·  {d["commits"]:,} commits'),
              ('langs',), ('blank',), ('sect', 'Contact'),
-             ('kv', 'Portfolio', 'gauthamcodes.github.io'), ('kv', 'LinkedIn', 'in/gautham-anil-452ab6334')]
+             ('kv', 'Portfolio', 'gauthamcodes.github.io'), ('kv', 'LinkedIn', 'in/gautham-anil21')]
     ax, ay, afs = (34, 0, 12.2) if wide else (40, 58, 10.4)
     tx = 352 if wide else 24
     ty = 56 if wide else ay + len(ART) * afs * 1.25 + 34
