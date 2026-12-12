@@ -7,6 +7,9 @@
 import json, os, math, datetime, urllib.request
 
 LOGIN = os.environ.get('LOGIN', 'GauthamCodes')
+# Staging copies and automation repos stay off the graph: their commits are
+# mostly scripted and would crowd out the robotics work.
+HIDE = {n.strip().lower() for n in os.environ.get('HIDE_REPOS', 'coco-labs-staging,ai-ap-employee').split(',') if n.strip()}
 OUT = os.environ.get('OUT_DIR', 'out')
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
@@ -23,7 +26,7 @@ else:
         print('repos not read:', err); repos = []
     commits = {}
     for r in repos:
-        if r.get('fork') or r['name'].lower() == LOGIN.lower() or (r.get('pushed_at') or '') < since: continue
+        if r.get('fork') or r['name'].lower() in HIDE or r['name'].lower() == LOGIN.lower() or (r.get('pushed_at') or '') < since: continue
         for page in (1, 2, 3, 4, 5):
             try:
                 chunk = get(f'/repos/{LOGIN}/{r["name"]}/commits?author={LOGIN}&since={since}&per_page=100&page={page}')
@@ -35,12 +38,12 @@ G = json.load(open(os.path.join(HERE, 'glyphs.json')))
 P = dict(bg0='#0E1220', bg1='#07080D', line='#1E2533', ink='#F2F4F8', ink2='#A9B2C3', ink3='#6B7588', acc='#FF6A2B', acc2='#FFB347',
          cyan='#4FD1C5', vio='#7C5CFF', green='#3DDC97')
 now = datetime.datetime.now(datetime.timezone.utc)
-lang = {r['name']: r.get('language') for r in repos if not r.get('fork')}
+lang = {r['name']: r.get('language') for r in repos if not r.get('fork') and r['name'].lower() not in HIDE}
 # messages per repo: my commits in the last 90 days, newest commit as the last message
 msgs = {n: len(v) for n, v in commits.items() if v and n in lang}
 last = {n: max(datetime.datetime.fromisoformat(d.replace('Z', '+00:00')) for d in commits[n]) for n in msgs}
 if not msgs:  # nothing public in 90 days: fall back to the most recently pushed repos
-    for r in sorted((r for r in repos if not r.get('fork') and r['name'].lower() != LOGIN.lower()), key=lambda r: r.get('pushed_at') or '', reverse=True)[:5]:
+    for r in sorted((r for r in repos if not r.get('fork') and r['name'].lower() not in HIDE and r['name'].lower() != LOGIN.lower()), key=lambda r: r.get('pushed_at') or '', reverse=True)[:5]:
         msgs[r['name']] = 1; last[r['name']] = datetime.datetime.fromisoformat((r.get('pushed_at') or now.isoformat()).replace('Z', '+00:00'))
 nodes = sorted(msgs, key=lambda n: -msgs[n])[:6]
 TOP = {'Python': '/python', 'Jupyter Notebook': '/python', 'C++': '/cpp', 'C': '/c', 'CMake': '/cpp', 'HTML': '/web', 'CSS': '/web',
