@@ -1,6 +1,6 @@
 name: live images
 # Redraws the live images every 5 minutes (lidar contribution scan, ROS graph,
-# oscilloscope, 3D map, autopilot, fetch card) and whenever the drawing code changes.
+# 3D map, autopilot, fetch card) and whenever the drawing code changes.
 # GitHub often skips or delays the cron, so each run queues the next one
 # about 5 minutes later; the cron stays as a backup if the chain breaks.
 # Images go to the `output` branch; README.md only changes when a drawing

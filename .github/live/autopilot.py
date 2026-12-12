@@ -1,196 +1,237 @@
-# Autopilot: a warehouse robot that ships my latest pushes. Each parcel is a
-# public repo I pushed to lately. A* plans every trip from the parcel to the
-# dock, the manifest ticks off each delivery, and the loop repeats forever.
-# Runs on a schedule in GitHub Actions, so it changes whenever I push.
-# Standard library only.
-import json, os, heapq, hashlib, datetime, urllib.request
+# Autopilot: a rover explores my latest work. Each beacon on the ground is a
+# public repo I committed to lately, oldest on the left and newest on the
+# right. The rover drives over the terrain to each beacon, scans it and the
+# mission log ticks it off, then the loop starts again. Runs on a schedule in
+# GitHub Actions, so the beacons change whenever I push.
+# Standard library only. Output: autopilot-{wide,mobile}-dark.svg
+import json, os, math, random, datetime, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OUT_DIR', 'out')
 LOGIN = os.environ.get('LOGIN', 'GauthamCodes')
 os.makedirs(OUT, exist_ok=True)
+get = lambda path: json.load(urllib.request.urlopen(urllib.request.Request('https://api.github.com' + path,
+      headers={'Authorization': 'Bearer ' + os.environ.get('GH_TOKEN', ''), 'Accept': 'application/vnd.github+json'}), timeout=20))
+now = datetime.datetime.now(datetime.timezone.utc)
+since = (now - datetime.timedelta(days=90)).strftime('%Y-%m-%dT%H:%M:%SZ')
+iso = lambda d: datetime.datetime.fromisoformat(d.replace('Z', '+00:00'))
 
-MAP = ['..............',
-       '.SS.SS..SS.SS.',
-       '.SS.SS..SS.SS.',
-       '..............',
-       '.SS.SS..SS.SS.',
-       '..............',
-       '..............',
-       'DD..........CC']
-ROWS, COLS = len(MAP), len(MAP[0])
-FREE = {(c, r) for r in range(ROWS) for c in range(COLS) if MAP[r][c] != 'S'}
-DOCK = [(0, 7), (1, 7)]
-CHARGE = (12, 7)
-SPOTS = sorted(k for k in FREE if MAP[k[1]][k[0]] == '.' and k[1] < 6 and (k[0], k[1] + 1) in FREE and any((k[0]+a, k[1]+b) in {(c, r) for r in range(ROWS) for c in range(COLS) if MAP[r][c] == 'S'} for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+# ---------------- data: my commits per public repo over the last 90 days
+if os.environ.get('COMMITS_FILE'):
+    data = json.load(open(os.environ['COMMITS_FILE'])); repos, commits = data['repos'], data['commits']; born = data.get('born', '')
+else:
+    try:
+        repos = get(f'/users/{LOGIN}/repos?per_page=100&type=owner')
+    except Exception as err:
+        print('repos not read:', err); repos = []
+    try:
+        born = get(f'/users/{LOGIN}')['created_at']
+    except Exception as err:
+        print('profile not read:', err); born = ''
+    commits = {}
+    for r in repos:
+        if r.get('fork') or r['name'].lower() == LOGIN.lower() or (r.get('pushed_at') or '') < since: continue
+        for page in (1, 2, 3, 4, 5):
+            try:
+                chunk = get(f'/repos/{LOGIN}/{r["name"]}/commits?author={LOGIN}&since={since}&per_page=100&page={page}')
+            except Exception as err:
+                print('commits not read for', r['name'], err); break
+            commits.setdefault(r['name'], []).extend(c['commit']['author']['date'] for c in chunk)
+            if len(chunk) < 100: break
+born = born or min((r.get('created_at') or '' for r in repos if r.get('created_at')), default='')
+mday = (now - iso(born)).days if born else 0
+names = {r['name'] for r in repos if not r.get('fork') and r['name'].lower() != LOGIN.lower()}
+last = {n: max(iso(d) for d in v) for n, v in commits.items() if v and n in names}
+count = {n: len(commits[n]) for n in last}
+if not last:  # nothing public in 90 days: fall back to the most recently pushed repos
+    for r in sorted((r for r in repos if r['name'] in names), key=lambda r: r.get('pushed_at') or '', reverse=True)[:5]:
+        last[r['name']] = iso(r.get('pushed_at') or now.isoformat()); count[r['name']] = 0
+picks = sorted(sorted(last, key=lambda n: last[n], reverse=True)[:5], key=lambda n: last[n])   # oldest left, newest right
+N = len(picks)
+odo = sum(len(v) for v in commits.values())
+age = (lambda s: 'just now' if s < 120 else f'{s // 60} min ago' if s < 3600 else f'{s // 3600} h ago' if s < 86400 else f'{s // 86400} d ago')(int((now - max(last.values())).total_seconds())) if last else 'n/a'
+day = lambda t: t.astimezone(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).strftime('%d %b').lstrip('0')
 
-# ---------------- data: my latest public pushes, one parcel per repo
-parcels = []
-try:
-    req = urllib.request.Request(f'https://api.github.com/users/{LOGIN}/events/public?per_page=100',
-                                 headers={'Authorization': 'Bearer ' + os.environ.get('GH_TOKEN', ''), 'Accept': 'application/vnd.github+json'})
-    ev = json.load(open(os.environ['EVENTS_FILE'])) if os.environ.get('EVENTS_FILE') else json.load(urllib.request.urlopen(req, timeout=20))
-    for e in ev:
-        repo = e['repo']['name'].split('/')[-1]
-        if e['type'] not in ('PushEvent', 'PullRequestEvent', 'CreateEvent') or repo.lower() == LOGIN.lower(): continue
-        hit = next((p for p in parcels if p[0] == repo), None)
-        if hit: hit[1] += 1
-        elif len(parcels) < 5: parcels.append([repo, 1, e['created_at'][:10]])
-except Exception as err:
-    print('events not read:', err)
-if not parcels:
-    parcels = [['coco-labs', 1, ''], ['coco-robot-ros2', 1, ''], ['amr-fleet-nav', 1, '']]
-N = len(parcels)
-
-# deterministic parcel spots, spread over the floor
-taken = []
-for p in parcels:
-    h = int(hashlib.sha1(p[0].encode()).hexdigest(), 16)
-    free = [s for s in SPOTS if all(abs(s[0]-t[0]) + abs(s[1]-t[1]) > 2 for t in taken)] or [s for s in SPOTS if s not in taken]
-    taken.append(free[h % len(free)])
-
-# ---------------- plan: charge -> parcel -> dock -> ... -> charge, with A*
-legs = []
-pos = CHARGE
-for i, goal in enumerate([g for s in taken for g in ([s], DOCK)] + [[CHARGE]]):
-    openq = [(0, 0, pos)]; came = {pos: None}; best = {pos: 0}; reached = pos
-    while openq:
-        f, g, cur = heapq.heappop(openq)
-        if cur in goal: reached = cur; break
-        for nb in ((cur[0]+1, cur[1]), (cur[0]-1, cur[1]), (cur[0], cur[1]+1), (cur[0], cur[1]-1)):
-            if nb in FREE and g + 1 < best.get(nb, 1e9):
-                best[nb] = g + 1; came[nb] = cur
-                heapq.heappush(openq, (g + 1 + min(abs(nb[0]-t[0]) + abs(nb[1]-t[1]) for t in goal), g + 1, nb))
-    path = []; k = reached
-    while k is not None: path.append(k); k = came[k]
-    legs.append(path[::-1]); pos = reached
-
-STEP, PICK, DROP, REST = 0.30, 0.7, 0.9, 1.6
-tl = []; t = 0.0; events = []   # tl: (time, cell)
-for i, leg in enumerate(legs):
-    t0 = t
-    for j, cell in enumerate(leg):
-        if j: t += STEP
-        tl.append((t, cell))
-    pause = REST if i == len(legs) - 1 else PICK if i % 2 == 0 else DROP
-    events.append((t0, t, i)); t += pause; tl.append((t, leg[-1]))
-T = t
-pick = [events[2*i][1] for i in range(N)]
-drop = [events[2*i + 1][1] for i in range(N)]
-fr = lambda x: f'{min(max(x / T, 0), 1):.4f}'
-vis = lambda a, b: ('' if a <= 0 and b >= T else
-                    f'<animate attributeName="opacity" values="1;0" keyTimes="0;{fr(b)}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/>' if a <= 0 else
-                    f'<animate attributeName="opacity" values="0;1" keyTimes="0;{fr(a)}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/>' if b >= T else
-                    f'<animate attributeName="opacity" values="0;1;0" keyTimes="0;{fr(a)};{fr(b)}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/>')
-day = lambda d: datetime.datetime.strptime(d, '%Y-%m-%d').strftime('%d %b').lstrip('0') if d else ''
-
-# ---------------- render
 G = json.load(open(os.path.join(HERE, 'glyphs.json')))
-PAL = {
-    'dark': dict(bg='#0B0D10', line='#242B35', ink='#EEF1F4', ink2='#A6AFBA', ink3='#848E9A', accent='#FF6A2B', accent2='#FFB347', cyan='#4FD1C5', good='#3DDC97',
-                 floor='#151A21', floor2='#12171D', shelf='#2E3640', box='#C4501C', dock='#3DDC97', row='#141920'),
-    'light': dict(bg='#F6F5F1', line='#E0DDD5', ink='#111418', ink2='#4A525C', ink3='#646D77', accent='#E2500F', accent2='#C9780A', cyan='#0E8C80', good='#14915A',
-                  floor='#E9E6DF', floor2='#E2DED6', shelf='#B9B3A8', box='#E7713A', dock='#14915A', row='#EDEAE3'),
-}
+P = dict(bg0='#0E1220', bg1='#07080D', line='#1E2533', ink='#F2F4F8', ink2='#A9B2C3', ink3='#6B7588', acc='#FF6A2B', acc2='#FFB347',
+         cyan='#4FD1C5', vio='#7C5CFF', green='#3DDC97', row='#11151F')
+f1 = lambda v: f'{v:.1f}'
+
 for layout in ('wide', 'mobile'):
-    if layout == 'wide': W, cw, dx, dy, ox, oy, sh = 880, 32.0, 11.0, 24.0, 404, 120, 32
-    else: W, cw, dx, dy, ox, oy, sh = 480, 26.0, 9.0, 19.0, 92, 150, 26
-    cx = lambda c, r: ox + c*cw - r*dx + (cw-3)/2 - dx*((dy-3)/dy)/2
-    cy = lambda c, r: oy + r*dy + (dy-3)/2
-    shapes = []; texts = []   # texts: (s, font, size, x, y, colour, anchor, letter-spacing, anim)
-    for r in range(ROWS):
-        for c in range(COLS):
-            x = ox + c*cw - r*dx; y = oy + r*dy; w = cw - 3; tt = dy - 3; k = dx*(tt/dy)
-            kind = MAP[r][c]
-            if kind == 'S':
-                shapes.append(f'<path d="M{x-k:.1f} {y+tt-sh:.1f}h{w:.1f}v{sh}h{-w:.1f}z" fill="{{shelf}}" filter="url(#dk)"/>'
-                              f'<path d="M{x+w:.1f} {y-sh:.1f}l{-k:.1f} {tt:.1f}v{sh}l{k:.1f} {-tt:.1f}z" fill="{{shelf}}" filter="url(#dk2)"/>'
-                              f'<path d="M{x:.1f} {y-sh:.1f}h{w:.1f}l{-k:.1f} {tt:.1f}h{-w:.1f}z" fill="{{shelf}}"/>')
-                bx = x - k + 4; by = y + tt - sh + 5
-                shapes.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{w*.38:.1f}" height="{sh*.32:.1f}" rx="1.5" fill="{{box}}" opacity=".85"/><rect x="{bx + w*.45:.1f}" y="{by + sh*.45:.1f}" width="{w*.38:.1f}" height="{sh*.32:.1f}" rx="1.5" fill="{{box}}" opacity=".6"/>')
-            else:
-                fill = '{dock}' if kind == 'D' else '{cyan}' if kind == 'C' else ('{floor}' if (r + c) % 2 else '{floor2}')
-                shapes.append(f'<path d="M{x:.1f} {y:.1f}h{w:.1f}l{-k:.1f} {tt:.1f}h{-w:.1f}z" fill="{fill}"' + (' opacity=".35"' if kind in 'DC' else '') + '/>')
-    texts.append(('DOCK', 'monob', 10 if layout == 'wide' else 9, cx(0.5, 7), cy(0.5, 7) + 4, 'good', 'middle', .12, ''))
-    texts.append(('CHARGE', 'monob', 9 if layout == 'wide' else 8, cx(12.5, 7), cy(12.5, 7) + 3.5, 'cyan', 'middle', .1, ''))
-    # planned A* route of the current trip
-    for (a, b, i), leg in zip(events, legs):
-        if len(leg) > 1:
-            col = '{accent}' if i % 2 == 0 else '{cyan}'
-            shapes.append('<path d="M' + 'L'.join(f'{cx(c, r):.1f} {cy(c, r):.1f}' for c, r in leg) + f'" fill="none" stroke="{col}" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" opacity="0">'
-                          + vis(a, b + (PICK if i % 2 == 0 else DROP)).replace('values="0;1;0"', 'values="0;.85;0"').replace('values="0;1"', 'values="0;.85"').replace('values="1;0"', 'values=".85;0"') + '</path>')
-    # parcels waiting on the floor, gone once picked up
-    for i, (c, r) in enumerate(taken):
-        px, py = cx(c, r), cy(c, r)
-        shapes.append(f'<g transform="translate({px:.1f} {py:.1f})">{vis(0, pick[i])}<path d="M-8 -4l8-4 8 4-8 4z" fill="{{accent2}}"/><path d="M-8 -4l8 4v9l-8-4z" fill="{{accent2}}" filter="url(#dk)"/><path d="M8 -4l-8 4v9l8-4z" fill="{{accent2}}" filter="url(#dk2)"/>'
-                      f'<circle r="15" fill="none" stroke="{{accent2}}" stroke-width="1.5" class="rg"/></g>')
-    # robot
-    s = 1.0 if layout == 'wide' else 0.8
-    box = ''.join(f'<g opacity="0">{vis(pick[i], drop[i])}<path d="M-6 -21l6-3 6 3-6 3z" fill="{{accent2}}"/><path d="M-6 -21l6 3v7l-6-3z" fill="{{accent2}}" filter="url(#dk)"/><path d="M6 -21l-6 3v7l6-3z" fill="{{accent2}}" filter="url(#dk2)"/></g>' for i in range(N))
-    vals = ';'.join(f'{cx(*cell):.1f},{cy(*cell):.1f}' for _, cell in tl)
-    kts = ';'.join(fr(tt) for tt, _ in tl[:-1]) + ';1'
-    shapes.append(f'<g><g transform="scale({s})">'
-                  '<path d="M0 -6a34 34 0 0 1 30 14L0 0z" fill="{cyan}" class="sw"/>'
-                  '<ellipse cx="0" cy="6" rx="15" ry="5" fill="#000" opacity=".25"/>'
-                  '<rect x="-13" y="-10" width="26" height="15" rx="5" fill="{ink}"/><rect x="-9.5" y="-6" width="19" height="4" rx="2" fill="{accent}"/>'
-                  '<circle cx="0" cy="-10" r="3" fill="{cyan}"/><circle cx="-8" cy="6" r="3" fill="{ink3}"/><circle cx="8" cy="6" r="3" fill="{ink3}"/>'
-                  + box + f'</g><animateMotion values="{vals}" keyTimes="{kts}" calcMode="linear" dur="{T:.2f}s" repeatCount="indefinite"/></g>')
-    # text panel
     if layout == 'wide':
-        tx = 40; mx = 300
-        texts += [('AUTOPILOT', 'monob', 11, tx + 14, 42, 'accent', 'start', .14, ''),
-                  ('My latest pushes,', 'disp', 26, tx, 84, 'ink', 'start', -.02, ''),
-                  ('shipped by a robot.', 'disp', 26, tx, 114, 'ink', 'start', -.02, ''),
-                  ('Every parcel is a repo I pushed to lately.', 'sans', 13, tx, 146, 'ink2', 'start', 0, ''),
-                  ('A* plans each trip to the dock, and the', 'sans', 13, tx, 164, 'ink2', 'start', 0, ''),
-                  ('list redraws itself when I push.', 'sans', 13, tx, 182, 'ink2', 'start', 0, '')]
-        ry0, rh = 236, 26
+        W, H = 880, 440
+        sx0, sy0, sx1, sy1 = 316, 24, 856, 416          # scene box
+        gy, amp, rs, v = 300, 16, 1.15, 58               # ground line, hill height, rover scale, px per s
     else:
-        tx = 24; mx = W - 24
-        texts += [('AUTOPILOT', 'monob', 12, tx + 14, 38, 'accent', 'start', .14, ''),
-                  ('My latest pushes,', 'disp', 24, tx, 76, 'ink', 'start', -.02, ''),
-                  ('shipped by a robot.', 'disp', 24, tx, 104, 'ink', 'start', -.02, ''),
-                  ('A* plans each trip. Redraws when I push.', 'sans', 14, tx, 130, 'ink2', 'start', 0, '')]
-        ry0, rh = oy + ROWS*dy + 70, 30
-    fs = 10.5 if layout == 'wide' else 12.5
-    texts.append(('MANIFEST', 'monob', 9.5 if layout == 'wide' else 11, tx, ry0 - 12, 'ink3', 'start', .14, ''))
+        W = 480
+        sx0, sy0, sx1, sy1 = 20, 150, 460, 430
+        gy, amp, rs, v = 350, 12, .82, 50
+        H = sy1 + 52 + max(N, 1) * 32 + 20
+    rnd = random.Random(7 + len(layout))
+    sw, sh = sx1 - sx0, sy1 - sy0
+    ground = lambda x: gy + amp * math.sin(x / 71) + amp * .35 * math.sin(x / 33 + 1.3)
+    scene, panel, texts = [], [], []   # texts: (s, font, size, x, y, colour, anchor, letter-spacing, anim)
+
+    # sky, sun glow, stars, ringed planet
+    scene.append(f'<rect x="{sx0}" y="{sy0}" width="{sw}" height="{sh}" fill="url(#sky)"/>'
+                 f'<ellipse cx="{sx0 + sw * .3:.0f}" cy="{gy - 10}" rx="{sw * .55:.0f}" ry="{(gy - sy0) * .55:.0f}" fill="url(#sun)"/>')
+    for i in range(int(sw * (gy - sy0) / 1400)):
+        x, y = rnd.uniform(sx0, sx1), rnd.uniform(sy0 + 6, gy - 50)
+        tw = f'<animate attributeName="opacity" values=".2;.9;.2" dur="{rnd.uniform(2, 5):.1f}s" begin="{rnd.uniform(0, 4):.1f}s" repeatCount="indefinite"/>' if rnd.random() < .25 else ''
+        scene.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.choice([.6, .8, 1, 1.2])}" fill="#DCE3FF" opacity="{rnd.uniform(.2, .7):.2f}">{tw}</circle>')
+    px, py, pr = sx1 - sw * .19, sy0 + (gy - sy0) * .3, (gy - sy0) * .15
+    scene.append(f'<g transform="rotate(-14 {f1(px)} {f1(py)})"><path d="M{f1(px - pr * 1.9)} {f1(py)}a{f1(pr * 1.9)} {f1(pr * .42)} 0 0 0 {f1(pr * 3.8)} 0" fill="none" stroke="#B9A6FF" stroke-width="1.6" opacity=".55"/>'
+                 f'<circle cx="{f1(px)}" cy="{f1(py)}" r="{f1(pr)}" fill="url(#pl)"/>'
+                 f'<path d="M{f1(px - pr * 1.9)} {f1(py)}a{f1(pr * 1.9)} {f1(pr * .42)} 0 0 1 {f1(pr * 3.8)} 0" fill="none" stroke="#B9A6FF" stroke-width="1.6" opacity=".75"/></g>')
+    # far and middle ridges
+    for k, (col, base, a, fq) in enumerate((('#1C1838', gy - 70, 26, 47), ('#15122A', gy - 34, 18, 31))):
+        pts = ' '.join(f'{x},{base - a * abs(math.sin(x / fq + k)) - a * .4 * math.sin(x / (fq * .37) + 2 * k):.1f}' for x in range(sx0, sx1 + 8, 8))
+        scene.append(f'<polygon points="{sx0},{sy1} {pts} {sx1},{sy1}" fill="{col}"/>')
+    # near terrain with a sunset rim light, a few rocks
+    xs = list(range(sx0 - 60, sx1 + 64, 3))
+    top = ' '.join(f'{x},{ground(x):.1f}' for x in xs)
+    scene.append(f'<polygon points="{xs[0]},{sy1} {top} {xs[-1]},{sy1}" fill="url(#gr)"/>'
+                 f'<polyline points="{top}" fill="none" stroke="{P["acc"]}" stroke-width="1.4" opacity=".55"/>')
+    for i in range(int(sw / 26)):
+        x = rnd.uniform(sx0, sx1); y = ground(x) + rnd.uniform(10, sy1 - gy - 30); s = rnd.uniform(1.5, 4.5)
+        scene.append(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{s * 1.6:.1f}" ry="{s * .7:.1f}" fill="#2A2238" opacity=".8"/>')
+
+    # route along the terrain and timing: drive, stop at a beacon, scan, drive on
+    pts = [(x, ground(x)) for x in xs]
+    cum = [0.0]
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]): cum.append(cum[-1] + math.hypot(bx - ax, by - ay))
+    L = cum[-1]
+    route = 'M' + ' L'.join(f'{x},{y:.1f}' for x, y in pts)
+    bxs = [sx0 + sw * (i + .9) / (N + .5) for i in range(N)]
+    stopx = [b - 58 * rs for b in bxs]
+    frac = lambda x: cum[min(range(len(xs)), key=lambda j: abs(xs[j] - x))] / L
+    PAUSE = 2.4
+    kp, kt, t, scan = [0.0], [0.0], 0.0, []
+    for x in stopx + [xs[-1]]:
+        f = frac(x); t += (f - kp[-1]) * L / v; kp.append(f); kt.append(t)
+        if x != xs[-1]:
+            scan.append((t, t + PAUSE)); t += PAUSE; kp.append(f); kt.append(t)
+    t += 1.2; kp.append(1.0); kt.append(t); T = t
+    fr = lambda x: f'{min(max(x / T, 0), 1):.4f}'
+    vis = lambda a, b, on='1': ('' if a <= 0 and b >= T else
+                                f'<animate attributeName="opacity" values="{on};0" keyTimes="0;{fr(b)}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/>' if a <= 0 else
+                                f'<animate attributeName="opacity" values="0;{on}" keyTimes="0;{fr(a)}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/>' if b >= T else
+                                f'<animate attributeName="opacity" values="0;{on};0" keyTimes="0;{fr(a)};{fr(b)}" calcMode="discrete" dur="{T:.2f}s" repeatCount="indefinite"/>')
+
+    # beacons: orange and pulsing until scanned, then green
+    for i, (n, bx) in enumerate(zip(picks, bxs)):
+        by = ground(bx); hp = 38 * rs; a, b = scan[i]
+        scene.append(f'<line x1="{f1(bx)}" y1="{f1(by)}" x2="{f1(bx)}" y2="{f1(by - hp)}" stroke="{P["ink3"]}" stroke-width="1.6"/>'
+                     f'<path d="M{f1(bx - 5)} {f1(by + 1)}h10l-2-4h-6z" fill="{P["ink3"]}"/>'
+                     f'<g>{vis(0, b)}<circle cx="{f1(bx)}" cy="{f1(by - hp)}" r="4.5" fill="{P["acc2"]}" filter="url(#gl)"/>'
+                     f'<circle cx="{f1(bx)}" cy="{f1(by - hp)}" r="11" fill="none" stroke="{P["acc2"]}" stroke-width="1.3" class="rg"/></g>'
+                     f'<g opacity="0">{vis(b, T + 1)}<circle cx="{f1(bx)}" cy="{f1(by - hp)}" r="4.5" fill="{P["green"]}" filter="url(#gl)"/></g>')
+        texts.append((f'{i + 1:02d}', 'monob', 10 * rs + 1, bx, by - hp - 16, 'ink', 'middle', .1, ''))
+        # scan beam from the rover's camera to the beacon while stopped, with a sweeping scan line
+        cx_, cy_ = stopx[i] + 17 * rs, ground(stopx[i]) - 56 * rs
+        scene.append(f'<g opacity="0">{vis(a, b)}<polygon points="{f1(cx_)},{f1(cy_)} {f1(bx - 4)},{f1(by - hp - 12)} {f1(bx + 4)},{f1(by + 2)}" fill="url(#beam)"/>'
+                     f'<line x1="{f1(bx - 9)}" x2="{f1(bx + 9)}" y1="{f1(by - hp - 10)}" y2="{f1(by - hp - 10)}" stroke="{P["cyan"]}" stroke-width="1.5">'
+                     f'<animate attributeName="y1" values="{f1(by - hp - 10)};{f1(by)};{f1(by - hp - 10)}" dur="1.2s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="y2" values="{f1(by - hp - 10)};{f1(by)};{f1(by - hp - 10)}" dur="1.2s" repeatCount="indefinite"/></line></g>')
+
+    # rover, side view, facing right; origin at the ground under the middle wheel
+    wheel = lambda x: (f'<g transform="translate({x} -7)"><circle r="7" fill="#1A1F2B" stroke="{P["ink2"]}" stroke-width="1.6"/>'
+                       f'<g><path d="M-5 0h10M0 -5v10" stroke="{P["ink3"]}" stroke-width="1.3"/>'
+                       f'<animateTransform attributeName="transform" type="rotate" values="0;360" dur="1.1s" repeatCount="indefinite"/></g>'
+                       f'<circle r="1.8" fill="{P["acc2"]}"/></g>')
+    rover = (f'<g transform="scale({rs})">'
+             f'<ellipse cx="0" cy="1" rx="30" ry="3" fill="#000" opacity=".35"/>'
+             f'<path d="M-20 -7L-10 -17L0 -7M-10 -17L9 -19L20 -7" fill="none" stroke="{P["ink3"]}" stroke-width="2.2" stroke-linejoin="round"/>'
+             + wheel(-20) + wheel(0) + wheel(20) +
+             f'<rect x="-24" y="-31" width="46" height="13" rx="3" fill="{P["ink"]}"/>'
+             f'<rect x="-20" y="-26" width="22" height="3" rx="1.5" fill="{P["acc"]}"/>'
+             f'<rect x="-28" y="-35" width="38" height="4" rx="1" fill="#3B2F7A" stroke="{P["vio"]}" stroke-width=".8"/>'
+             f'<path d="M-24 -33h34M-17 -35v4M-8 -35v4M1 -35v4" stroke="{P["vio"]}" stroke-width=".6" opacity=".8"/>'
+             f'<rect x="13" y="-52" width="3" height="21" fill="{P["ink2"]}"/>'
+             f'<rect x="8" y="-60" width="15" height="8" rx="2" fill="{P["ink"]}"/>'
+             f'<circle cx="19" cy="-56" r="2.2" fill="{P["cyan"]}" class="pu"/>'
+             f'<path d="M-18 -35L-23 -52" stroke="{P["ink2"]}" stroke-width="1.4"/>'
+             f'<circle cx="-23" cy="-53" r="2.4" fill="{P["acc"]}" class="pu"/>'
+             '</g>')
+    kps = ';'.join(f'{k:.4f}' for k in kp); kts = ';'.join(fr(k) for k in kt)
+    scene.append(f'<g>{rover}<animateMotion path="{route}" rotate="auto" keyPoints="{kps}" keyTimes="{kts}" calcMode="linear" dur="{T:.2f}s" repeatCount="indefinite"/></g>')
+
+    # HUD along the edges of the scene
+    hud = [f'MISSION DAY {mday}', f'ODOMETER {odo} COMMITS', f'LAST CONTACT {age.upper()}']
+    if layout == 'wide':
+        texts += [(hud[0], 'monob', 9.5, sx0 + 18, sy1 - 16, 'cyan', 'start', .12, ''), (hud[1], 'monob', 9.5, (sx0 + sx1) / 2, sy1 - 16, 'ink2', 'middle', .12, ''),
+                  (hud[2], 'monob', 9.5, sx1 - 18, sy1 - 16, 'ink2', 'end', .12, '')]
+    else:
+        texts += [(hud[0], 'monob', 9, sx0 + 14, sy1 - 28, 'cyan', 'start', .1, ''), (hud[1], 'monob', 9, sx1 - 14, sy1 - 28, 'ink2', 'end', .1, ''),
+                  (hud[2], 'monob', 9, sx0 + 14, sy1 - 13, 'ink2', 'start', .1, '')]
+    texts.append(('● REC', 'monob', 9, sx1 - 16, sy0 + 20, 'acc', 'end', .12, ''))
+    texts.append(('CAM 01 · NAV', 'monob', 9, sx0 + 16, sy0 + 20, 'ink2', 'start', .12, ''))
+
+    # text panel and mission log
+    if layout == 'wide':
+        tx, mx = 40, 288
+        texts += [('AUTOPILOT · MISSION LOG', 'monob', 11, tx + 14, 42, 'acc', 'start', .14, ''),
+                  ('A rover on my', 'disp', 26, tx, 84, 'ink', 'start', -.02, ''),
+                  ('latest repos.', 'disp', 26, tx, 114, 'ink', 'start', -.02, ''),
+                  ('It drives to each repo I committed to', 'sans', 12.5, tx, 146, 'ink2', 'start', 0, ''),
+                  ('lately, scans it and logs the find. The', 'sans', 12.5, tx, 164, 'ink2', 'start', 0, ''),
+                  ('beacons redraw themselves when I push.', 'sans', 12.5, tx, 182, 'ink2', 'start', 0, '')]
+        ry0, rh, fs = 236, 30, 10.5
+    else:
+        tx, mx = 24, W - 24
+        texts += [('AUTOPILOT · MISSION LOG', 'monob', 11, tx + 14, 38, 'acc', 'start', .14, ''),
+                  ('A rover on my latest repos.', 'disp', 23, tx, 76, 'ink', 'start', -.02, ''),
+                  ('It drives to each repo I committed to lately,', 'sans', 13, tx, 104, 'ink2', 'start', 0, ''),
+                  ('scans it and logs the find.', 'sans', 13, tx, 122, 'ink2', 'start', 0, '')]
+        ry0, rh, fs = sy1 + 52, 32, 11.5
+    texts.append(('LOG', 'monob', 9.5, tx, ry0 - 12, 'ink3', 'start', .14, ''))
     for k in range(N + 1):
-        texts.append((f'SHIPPED {k}/{N}', 'monob', 9.5 if layout == 'wide' else 11, mx, ry0 - 12, 'good' if k == N else 'ink3', 'end', .1,
-                      vis(-1 if k == 0 else drop[k - 1], T + 1 if k == N else drop[k])))
-    for i, (repo, n, d) in enumerate(parcels):
-        y = ry0 + i*rh
-        shapes.append(f'<rect x="{tx - 6}" y="{y:.0f}" width="{mx - tx + 12}" height="{rh - 4}" rx="6" fill="{{row}}"/>'
-                      f'<rect x="{tx - 6}" y="{y:.0f}" width="3" height="{rh - 4}" rx="1.5" fill="{{accent}}" opacity="0">{vis(pick[i], drop[i])}</rect>'
-                      f'<g opacity="0">{vis(drop[i], T + 1)}<path d="M{mx - 11:.1f} {y + rh/2 - 2:.1f}l3 3 6-6" fill="none" stroke="{{good}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>')
-        nm = repo
-        while len(nm) > (21 if layout == 'wide' else 22) and '-' in nm: nm = nm.rsplit('-', 1)[0]
-        texts.append((nm[:22], 'mono', fs, tx + 4, y + rh/2 + fs*.36 - 2, 'ink', 'start', 0, ''))
-        right = (f'{n} pushes' if n > 1 else '1 push') + (f' · {day(d)}' if d else '')
-        if layout == 'wide' and len(nm) + len(right) > 35: right = right.split(' · ')[0]
-        texts.append((right, 'mono', fs - 1, mx - 22, y + rh/2 + fs*.36 - 2, 'ink3', 'end', 0, ''))
-    H = (404 if layout == 'wide' else ry0 + N*rh + 20)
-    if layout == 'wide': H = max(H, ry0 + N*rh + 24)
-    for theme, pal in PAL.items():
-        used = {}; tsvg = []
-        for s_, font, size, x, y, col, anchor, ls, anim in texts:
-            gl = G[font]; adv = sum(gl.get(ch, gl[' '])[0] + ls*100 for ch in s_) - ls*100
-            sc = size/100; x0 = x - (adv*sc if anchor == 'end' else adv*sc/2 if anchor == 'middle' else 0)
-            pen = 0; parts = []
-            for ch in s_:
-                g = gl.get(ch, gl[' '])
-                if g[1]:
-                    gid = f'{font}{ord(ch)}'; used[gid] = g[1]; parts.append(f'<use href="#{gid}" x="{pen:.1f}"/>')
-                pen += g[0] + ls*100
-            tsvg.append(f'<g transform="translate({x0:.1f} {y:.1f}) scale({sc:.4f})" fill="{pal[col]}"' + (' opacity="0">' + anim if anim else '>') + ''.join(parts) + '</g>')
-        defs = ''.join(f'<path id="{k}" d="{v}"/>' for k, v in used.items())
-        css = ('<style>@keyframes sw{0%,100%{opacity:.08}50%{opacity:.3}}.sw{animation:sw 1.3s ease-in-out infinite}'
-               '@keyframes rg{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.4);opacity:0}}.rg{transform-box:fill-box;transform-origin:center;animation:rg 1.8s ease-out infinite}'
-               '@keyframes pu{0%,100%{opacity:1}50%{opacity:.25}}.pu{animation:pu 2s ease-in-out infinite}</style>')
-        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" role="img" aria-label="A warehouse robot ships my latest pushes. Parcels: {", ".join(p[0] for p in parcels)}. A* plans each trip to the dock.">'
-               f'{css}<defs>{defs}<filter id="dk"><feColorMatrix values=".78 0 0 0 0 0 .78 0 0 0 0 0 .78 0 0 0 0 0 1 0"/></filter>'
-               f'<filter id="dk2"><feColorMatrix values=".6 0 0 0 0 0 .6 0 0 0 0 0 .6 0 0 0 0 0 1 0"/></filter></defs>'
-               f'<rect x=".5" y=".5" width="{W-1}" height="{H-1:.0f}" rx="16" fill="{pal["bg"]}" stroke="{pal["line"]}"/>'
-               f'<circle cx="{tx + 5}" cy="{38 if layout == "wide" else 34}" r="4" fill="{pal["accent"]}" class="pu"/>'
-               + ''.join(shapes).format(**pal) + ''.join(tsvg) + '</svg>')
-        open(os.path.join(OUT, f'autopilot-{layout}-{theme}.svg'), 'w').write(svg)
-print('parcels', [p[0] for p in parcels], 'loop', round(T, 1), 's')
+        texts.append((f'SCANNED {k}/{N}', 'monob', 9.5, mx, ry0 - 12, 'green' if k == N else 'ink3', 'end', .1,
+                      vis(-1 if k == 0 else scan[k - 1][1], T + 1 if k == N else scan[k][1])))
+    for i, n in enumerate(picks):
+        y = ry0 + i * rh; a, b = scan[i]
+        panel.append(f'<rect x="{tx - 6}" y="{y}" width="{mx - tx + 12}" height="{rh - 5}" rx="6" fill="{P["row"]}" stroke="{P["line"]}"/>'
+                     f'<rect x="{tx - 6}" y="{y}" width="{mx - tx + 12}" height="{rh - 5}" rx="6" fill="{P["cyan"]}" opacity="0">{vis(a, b, ".12")}</rect>'
+                     f'<g opacity="0">{vis(b, T + 1)}<path d="M{mx - 12:.1f} {y + rh / 2 - 3:.1f}l3 3 6-6" fill="none" stroke="{P["green"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>')
+        nm = n
+        while len(nm) > 18 and '-' in nm: nm = nm.rsplit('-', 1)[0]
+        ty = y + (rh - 5) / 2 + fs * .36
+        texts.append((f'{i + 1:02d}', 'monob', fs - 1, tx + 3, ty, 'acc2', 'start', .05, ''))
+        texts.append((nm[:19], 'mono', fs, tx + 26, ty, 'ink', 'start', 0, ''))
+        right = (f'{count[n]} commits' if count[n] != 1 else '1 commit') if count[n] else day(last[n])
+        texts.append((right, 'mono', fs - 1.5, mx - 22, ty, 'ink3', 'end', 0, ''))
+
+    # glyph text
+    used = {}; tsvg = []
+    for s_, font, size, x, y, col, anchor, ls, anim in texts:
+        gl = G[font]; adv = sum(gl.get(ch, gl[' '])[0] + ls * 100 for ch in s_) - ls * 100
+        sc = size / 100; x0 = x - (adv * sc if anchor == 'end' else adv * sc / 2 if anchor == 'middle' else 0)
+        pen = 0; parts = []
+        for ch in s_:
+            g = gl.get(ch, gl[' '])
+            if g[1]:
+                gid = f'{font}{ord(ch)}'; used[gid] = g[1]; parts.append(f'<use href="#{gid}" x="{pen:.1f}"/>')
+            pen += g[0] + ls * 100
+        tsvg.append(f'<g transform="translate({x0:.1f} {y:.1f}) scale({sc:.4f})" fill="{P[col]}"' + (' opacity="0">' + anim if anim else '>') + ''.join(parts) + '</g>')
+    defs = (''.join(f'<path id="{k}" d="{v}"/>' for k, v in used.items()) +
+            f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{P["bg0"]}"/><stop offset="1" stop-color="{P["bg1"]}"/></linearGradient>'
+            '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080B18"/><stop offset=".55" stop-color="#171230"/><stop offset=".8" stop-color="#3A1D35"/><stop offset="1" stop-color="#4A2230"/></linearGradient>'
+            '<radialGradient id="sun"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".55"/><stop offset=".5" stop-color="#FF6A2B" stop-opacity=".14"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient>'
+            '<radialGradient id="pl" cx=".35" cy=".3"><stop offset="0" stop-color="#9C86FF"/><stop offset=".6" stop-color="#4B3A9E"/><stop offset="1" stop-color="#1C1640"/></radialGradient>'
+            '<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B1E2C"/><stop offset=".35" stop-color="#17121D"/><stop offset="1" stop-color="#0B0A10"/></linearGradient>'
+            f'<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{P["cyan"]}" stop-opacity=".15"/><stop offset="1" stop-color="{P["cyan"]}" stop-opacity=".6"/></linearGradient>'
+            '<filter id="gl" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+            f'<clipPath id="sc"><rect x="{sx0}" y="{sy0}" width="{sw}" height="{sh}" rx="12"/></clipPath>')
+    css = ('<style>@keyframes rg{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}.rg{transform-box:fill-box;transform-origin:center;animation:rg 1.8s ease-out infinite}'
+           '@keyframes pu{0%,100%{opacity:1}50%{opacity:.3}}.pu{animation:pu 1.6s ease-in-out infinite}</style>')
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
+           f'aria-label="Autopilot: a rover explores my latest work. It drives over the terrain to a beacon for each repo I committed to lately, scans it and logs it: '
+           + ', '.join(f'{n} ({count[n]} commits)' for n in picks) + f'. Mission day {mday}, {odo} commits on the odometer, last contact {age}.">'
+           f'{css}<defs>{defs}</defs>'
+           f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="16" fill="url(#bg)" stroke="{P["line"]}"/>'
+           f'<circle cx="{tx + 5}" cy="{38 if layout == "wide" else 34}" r="4" fill="{P["acc"]}" class="pu"/>'
+           f'<g clip-path="url(#sc)">' + ''.join(scene) + f'</g>'
+           f'<rect x="{sx0 + .5}" y="{sy0 + .5}" width="{sw - 1}" height="{sh - 1}" rx="12" fill="none" stroke="{P["line"]}"/>'
+           + ''.join(panel) + ''.join(tsvg) + '</svg>')
+    open(os.path.join(OUT, f'autopilot-{layout}-dark.svg'), 'w').write(svg)
+    print(layout, len(svg) // 1024, 'KB', 'beacons', picks, 'loop', round(T, 1), 's', 'day', mday)
