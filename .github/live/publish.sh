@@ -12,12 +12,15 @@ for attempt in 1 2 3 4 5 6; do
   else
     git init -q -b output out && git -C out remote add origin "$URL"; base=""
   fi
-  rm -f out/robot-*.svg out/robot-state.json
+  # start clean so drawings from retired scripts don't linger on the branch
+  rm -f out/*.svg out/*.json
   OUT_DIR=out python3 .github/live/contrib_map.py
   OUT_DIR=out python3 .github/live/lidar_scan.py
   OUT_DIR=out python3 .github/live/ros_graph.py
   OUT_DIR=out python3 .github/live/autopilot.py
   OUT_DIR=out python3 .github/live/fetch_card.py
+  # the README shows the dark drawings in both themes
+  rm -f out/*-light.svg
   cd out
   git checkout -q --orphan next
   git add -A
@@ -29,8 +32,7 @@ done
 
 # GitHub caches README images by URL. Each image link carries ?v=<hash of the
 # drawing>, so the link (and the README) only changes when the drawing does,
-# for example when my contributions or pushes change. Also refresh the
-# Lately block that lives in the README itself.
+# for example when my contributions or pushes change.
 for attempt in 1 2 3 4 5; do
   git fetch -q origin main && git checkout -q -B main origin/main
   for b in live-map scan rosgraph autopilot fetch; do
