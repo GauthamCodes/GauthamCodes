@@ -70,9 +70,9 @@ for layout in ('wide', 'mobile'):
     cw = fs * 0.6
     kw = 14 if wide else 13
     rows = [('head', f'gautham@agile-robots'), ('rule', '-' * 20)]
-    info = [('Role', 'Robotics software engineer'), ('Host', 'Agile Robots, Bengaluru'), ('Now', 'Franka FR3 arms + MoveIt 2'),
+    info = [('Role', 'Robotics software engineer'), ('Host', 'Agile Robots, Bengaluru'), ('Now', 'Franka FR3 · Humanoid Cell'),
             ('Kernel', 'ROS 2 Jazzy · ros2_control · Nav2'), ('Uptime', uptime), ('Shell', 'C++ · Python · Embedded C'),
-            ('Sim', 'Gazebo Harmonic · Isaac Sim'), ('Paper', 'IEEE ICRM 2025'), ('Built', '13+ robots · 5 internships' if wide else '13+ robots, 5 internships')]
+            ('Sim', 'Gazebo Harmonic · Isaac Sim'), ('Papers', '3 IEEE ICRM, 2 for 2026'), ('Built', '13+ robots · 5 internships' if wide else '13+ robots, 5 internships')]
     if not wide:
         info = [(k, v.replace(' · ros2_control', '')) for k, v in info]
     rows += [('kv', k, v) for k, v in info]
@@ -165,7 +165,7 @@ for layout in ('wide', 'mobile'):
                f'<line x1="24" y1="{ty - 28:.0f}" x2="{W - 24}" y2="{ty - 28:.0f}" stroke="{pal["line"]}"/>')
         dots = ''.join(f'<circle cx="{(26 if wide else 24) + i * 14}" cy="{24 if wide else 22}" r="4" fill="{c}"/>' for i, c in enumerate(('#FF5F57', '#FEBC2E', '#28C840')))
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" width="{W}" height="{H:.0f}" role="img" '
-               f'aria-label="A neofetch-style card about me. Robotics software engineer at Agile Robots, Bengaluru, on Franka FR3 arms with ROS 2 Jazzy and MoveIt 2. '
+               f'aria-label="A neofetch-style card about me. Robotics software engineer at Agile Robots, Bengaluru, working with Franka FR3 arms and builder of the Humanoid Cell. Three IEEE ICRM papers: one published in 2025, two accepted for 2026. '
                f'GitHub: {d["total"]:,} contributions in the past year, a {streak}-day streak, {len(repos)} public repos, {d["merged"]:,} pull requests merged. '
                f'Top languages: {", ".join(k for k, _ in top)}.">'
                f'<defs>{defs}</defs>'

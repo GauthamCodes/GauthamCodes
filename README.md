@@ -42,7 +42,7 @@ Two robots share one SLAM map, plan around each other and stop safely when anyth
 <td width="50%" valign="top">
 <a href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance"><img src="assets/feeds/paamb.gif" alt="PAAMB pipeline snake, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance">PAAMB pipeline snake</a></h3>
-A 7-joint snake robot with three gaits and on-device defect detection for pipeline inspection.<br><br>
+A 7-joint snake robot with three gaits and on-device defect detection for pipeline inspection. Accepted as a paper at IEEE ICRM 2026.<br><br>
 <sub><code>ESP32 · TFLite · CoppeliaSim</code></sub>
 </td>
 </tr>
@@ -62,7 +62,8 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 </tr>
 </table>
 
-<sub><b>Also:</b> <a href="https://github.com/GauthamCodes/coco-robot-ros2">COCO robot</a>, the ROS 2 and Gazebo robot behind my <a href="https://ieeexplore.ieee.org/document/11349105">IEEE ICRM 2025 paper</a> ·
+<sub><b>Also:</b> <a href="https://github.com/GauthamCodes/coco-robot-ros2">COCO robot</a>, the ROS 2 and Gazebo robot behind my <a href="https://ieeexplore.ieee.org/document/11349105">IEEE ICRM 2025 paper</a> · a six-wheeled rocker-bogie rover, accepted at IEEE ICRM 2026 ·
+<a href="https://gauthamcodes.github.io/#cell">Humanoid Cell at Agile Robots</a> ·
 <a href="https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-">UAV deconfliction in shared airspace</a> ·
 <a href="https://github.com/GauthamCodes/red_ball_nav">Red ball tracking</a></sub>
 
