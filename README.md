@@ -63,6 +63,8 @@ Built at ISRO URSC: a multi-robot planning simulator where A* reached goals abou
 </table>
 
 <sub><b>Also:</b> <a href="https://github.com/GauthamCodes/coco-robot-ros2">COCO robot</a>, the ROS 2 and Gazebo robot behind my <a href="https://ieeexplore.ieee.org/document/11349105">IEEE ICRM 2025 paper</a> ·
+<a href="https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-">UAV deconfliction in shared airspace</a> ·
+<a href="https://github.com/GauthamCodes/red_ball_nav">Red ball tracking</a></sub>
 
 <br>
 
