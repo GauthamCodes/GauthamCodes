@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 474" width="480" height="474" role="img" aria-label="Evolve Robotics, Jan 2025. Hut Labs, Mar 2025. ISRO URSC, Jul 2025. IEEE ICRM 2025 paper, Jan 2026. ANSCER Robotics, Sep 2026. Agile Robots, Oct 2026 to now."><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 474" width="480" height="474" role="img" aria-label="Evolve Robotics, Jan 2025. HuT Labs, Mar 2025. ISRO URSC, Jul 2025. IEEE ICRM 2025 paper, Jan 2026. ANSCER Robotics, Sep 2026. Agile Robots, Oct 2026 to now."><style>
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @keyframes ring{0%{r:5;opacity:.7}100%{r:16;opacity:0}}
