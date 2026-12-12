@@ -118,16 +118,32 @@ for layout in ('wide', 'mobile'):
              f'<g><rect x="-1.2" y="-7" width="2.4" height="5" rx="1" fill="{P["cyan"]}"/>'
              f'<animateTransform attributeName="transform" type="rotate" values="0;360" dur="{SWEEP}s" repeatCount="indefinite"/></g>'
              f'<circle cx="0" cy="9" r="1.8" fill="{P["acc"]}"><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></circle></g>')
-    # labels on the scan
-    tl = f'today {today_n}'
-    side = 'start' if tx >= cx else 'end'
-    texts.append((tl, 'monob', 10.5, tx + (10 if side == 'start' else -10), ty - 16, 'acc', side, .04))
-    if bi == N - 1:
-        texts[-1] = (f'today {today_n} · best day yet', 'monob', 10.5, tx + (10 if side == 'start' else -10), ty - 16, 'acc', side, .04)
-    else:
-        pl = f'peak {cmax} · {best_date.day} {MON[best_date.month - 1].title()}'
-        ps = 'start' if px >= cx else 'end'
-        texts.append((pl, 'mono', 10, px + (12 if ps == 'start' else -12), py + 4, 'acc2', ps, .02))
+    # labels on the scan: try spots around each marker and keep the first that clears
+    # the month labels, the markers and the earlier labels, inside the scan area
+    bw = lambda t, f, z, ls: (sum(G[f].get(ch, G[f][' '])[0] + ls * 100 for ch in t) - ls * 100) * z / 100
+    box = lambda t, f, z, x, y, an, ls: (lambda w: (x - (w if an == 'end' else w / 2 if an == 'middle' else 0), y - z * .8,
+                                                    x - (w if an == 'end' else w / 2 if an == 'middle' else 0) + w, y + z * .3))(bw(t, f, z, ls))
+    hit = lambda p_, q: p_[0] < q[2] + 4 and q[0] < p_[2] + 4 and p_[1] < q[3] + 3 and q[1] < p_[3] + 3
+    xmin, ymin = (cx - R - 70, 10) if layout == 'wide' else (10, 262)
+    months = [t for t in texts]
+    marks = [(tx - 7, ty - 7, tx + 7, ty + 7), (px - 8, py - 8, px + 8, py + 8)]
+    want = [(f'today {today_n} · best day yet' if bi == N - 1 else f'today {today_n}', 'monob', 10.5, tx, ty, 'acc', .04)]
+    if bi != N - 1:
+        want.append((f'peak {cmax} · {best_date.day} {MON[best_date.month - 1].title()}', 'mono', 10, px, py, 'acc2', .02))
+    placed = []
+    for t, f, z, mx, my, col, ls in want:
+        pref = 'start' if mx >= cx else 'end'
+        cands = [(an, dx, dy) for an in (pref, 'end' if pref == 'start' else 'start')
+                 for dx, dy in ((10, -16), (12, 4), (10, 24), (10, -30), (16, 38), (16, -44))]
+        spots = [(an, mx + (dx if an == 'start' else -dx), my + dy) for an, dx, dy in cands]
+        inb = [sp for sp in spots if (lambda bx: bx[0] >= xmin and bx[2] <= W - 10 and bx[1] >= ymin and bx[3] <= H - 10)(box(t, f, z, sp[1], sp[2], sp[0], ls))]
+        free = [sp for sp in inb if not any(hit(box(t, f, z, sp[1], sp[2], sp[0], ls), o_) for o_ in
+                [box(m[0], m[1], m[2], m[3], m[4], m[6], m[7]) for m in months] + marks + [box(*q) for q in placed])]
+        an, x, y = (free or inb or spots)[0]
+        placed.append((t, f, z, x, y, an, ls))
+        texts.append((t, f, z, x, y, col, an, ls))
+    # a month label that still touches a scan label gives way to it
+    texts = [t for t in texts if t not in months or not any(hit(box(t[0], t[1], t[2], t[3], t[4], t[6], t[7]), box(*q)) for q in placed)]
     # left column or top block
     stats = ((f'{total:,}', 'this year', 'ink'), (f'{streak}', 'day streak', 'acc'), (f'{today_n}', 'today', 'cyan'), (f'{active}', 'active days', 'ink'))
     if layout == 'wide':
