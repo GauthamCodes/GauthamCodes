@@ -20,50 +20,50 @@
 <table>
 <tr>
 <td width="50%" valign="top">
+<a href="https://gauthamcodes.github.io/#cell"><img src="assets/feeds/humanoid-cell.gif" alt="Humanoid Cell at DIDAC India 2026, live feed" width="100%"></a>
+<h3><a href="https://gauthamcodes.github.io/#cell">Humanoid Cell</a></h3>
+The main FR3 system on the Agile Robots stand at DIDAC India 2026. The FR3 filmed each visitor beside the Agile ONE humanoid, and they left with a watermarked photo and video by Gmail and WhatsApp.<br><br>
+<sub><code>Franka FR3 · Kiosk app · Gmail + WhatsApp</code></sub>
+</td>
+<td width="50%" valign="top">
 <a href="https://github.com/GauthamCodes/coco-robot-jazzy-2.0"><img src="assets/feeds/coco2-fetch.gif" alt="COCO 2.0, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/coco-robot-jazzy-2.0">COCO 2.0</a></h3>
 Pick a colour on your phone. COCO finds the object, grasps it and brings it home.<br><br>
 <sub><code>ROS 2 Jazzy · Nav2 · MoveIt 2 · PPO</code></sub>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/GauthamCodes/coco-labs"><img src="assets/feeds/coco-lab.gif" alt="COCO Lab, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/coco-labs">COCO Lab</a></h3>
 A robotics course and benchmark that runs in the browser, checked against a real ROS 2 and Nav2 stack. <a href="https://gauthamcodes.github.io/coco-labs/">Try it live</a>.<br><br>
 <sub><code>ROS 2 · Nav2 · Web</code></sub>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/GauthamCodes/amr-fleet-nav"><img src="assets/feeds/amr-fleet.gif" alt="AMR Fleet Navigation, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/amr-fleet-nav">AMR Fleet Navigation</a></h3>
 Two robots share one SLAM map, plan around each other and stop safely when anything goes wrong.<br><br>
 <sub><code>ROS 2 Jazzy · SLAM · Nav2</code></sub>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance"><img src="assets/feeds/paamb.gif" alt="PAAMB pipeline snake, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/PAAMB-Bioinspired-Robotic-Snake-for-Pipeline-Surveillance">PAAMB pipeline snake</a></h3>
 A 7-joint snake robot with three gaits and on-device defect detection for pipeline inspection. Accepted as a paper at IEEE ICRM 2026.<br><br>
 <sub><code>ESP32 · TFLite · CoppeliaSim</code></sub>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/GauthamCodes/LeRobot-ST3215-Controller"><img src="assets/feeds/arm.gif" alt="6-DOF teach-and-replay arm, live feed" width="100%"></a>
 <h3><a href="https://github.com/GauthamCodes/LeRobot-ST3215-Controller">6-DOF teach-and-replay arm</a></h3>
 Move the arm by hand, then watch it replay the motion at 50 Hz over ST3215 serial-bus servos.<br><br>
 <sub><code>Python · ST3215 · Serial bus</code></sub>
 </td>
-<td width="50%" valign="top">
-<a href="https://gauthamcodes.github.io/#isro"><img src="assets/feeds/isro.gif" alt="Multi-robot planner at ISRO, live feed" width="100%"></a>
-<h3><a href="https://gauthamcodes.github.io/#isro">Multi-robot planner at ISRO</a></h3>
-Built at ISRO URSC: a multi-robot planning simulator where A* reached goals about 5× faster than Dijkstra.<br><br>
-<sub><code>Python · Pygame · A*</code></sub>
-</td>
 </tr>
 </table>
 
 <sub><b>Also:</b> <a href="https://github.com/GauthamCodes/coco-robot-ros2">COCO robot</a>, the ROS 2 and Gazebo robot behind my <a href="https://ieeexplore.ieee.org/document/11349105">IEEE ICRM 2025 paper</a> · a six-wheeled rocker-bogie rover, accepted at IEEE ICRM 2026 ·
-<a href="https://gauthamcodes.github.io/#cell">Humanoid Cell at Agile Robots</a> ·
+<a href="https://gauthamcodes.github.io/#isro">Multi-robot planner at ISRO URSC</a>, where A* reached goals about 5× faster than Dijkstra ·
 <a href="https://github.com/GauthamCodes/UAV-Strategic-Deconfliction-in-Shared-Airspace-">UAV deconfliction in shared airspace</a> ·
 <a href="https://github.com/GauthamCodes/red_ball_nav">Red ball tracking</a></sub>
 
